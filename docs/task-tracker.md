@@ -17,7 +17,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 
 | Phase | Scope | Tasks | Done | Status |
 | :--- | :--- | :---: | :---: | :--- |
-| **Phase 0** | Scaffold, Expo SDK 58 Config, `eas.json` & `Makefile` | 4 (`T01`–`T04`) | 0 / 4 | `[ ] TODO` |
+| **Phase 0** | Scaffold, Expo SDK 58 Config, `eas.json` & `Makefile` | 4 (`T01`–`T04`) | 4 / 4 | `[x] DONE` |
 | **Phase 1** | SQLite WAL DB, DDL, Domain Logic, Repos & Unit Tests | 9 (`T05`–`T13`) | 0 / 9 | `[ ] TODO` |
 | **Phase 2** | Theme, Stealth UI Primitives & Bangla Typography | 3 (`T14`–`T16`) | 0 / 3 | `[ ] TODO` |
 | **Phase 3** | Study Tab + SM-2 + Mountain Auto-Assignment | 2 (`T17`–`T18`) | 0 / 2 | `[ ] TODO` |
@@ -26,14 +26,14 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | **Phase 6** | Library Tab + Word Detail + Quick Add Modal | 3 (`T23`–`T25`) | 0 / 3 | `[ ] TODO` |
 | **Phase 7** | Settings, Smart JSON Importer & 4-Table Backup/Restore | 3 (`T26`–`T28`) | 0 / 3 | `[ ] TODO` |
 | **Phase 8** | Final Verification & Stealth Audit | 2 (`T29`–`T30`) | 0 / 2 | `[ ] TODO` |
-| **Total** | **LexiFlow V1 Complete** | **30** | **0 / 30** | **0%** |
+| **Total** | **LexiFlow V1 Complete** | **30** | **4 / 30** | **13%** |
 
 ---
 
 ## Phase 0: Scaffold, Expo SDK 58 Config, `eas.json` & `Makefile`
 
 ### T01 — Initialize Expo SDK 58 + Expo Router + TypeScript Project
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `.nvmrc`, `.gitignore`, `package.json`, `tsconfig.json`, `babel.config.js` (if required by SDK 58)
 - **Acceptance Criteria:**
   - `.nvmrc` pins `22` (Node ≥ 22.13); all commands run under Node 22.
@@ -43,7 +43,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx expo-doctor@latest && npx tsc --noEmit`
 
 ### T02 — Configure Stealth `app.json`, Assets & `eas.json`
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app.json`, `eas.json`, `assets/images/icon.png`, `assets/images/adaptive-icon.png`, `assets/images/splash-icon.png`
 - **Acceptance Criteria:**
   - `app.json` sets `"name": "LexiFlow"`, `"slug": "lexiflow"`, `"scheme": "lexiflow"`, `"userInterfaceStyle": "automatic"`, `"android": { "package": "com.lexiflow.app" }`, and `expo-router` plugin.
@@ -52,7 +52,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `node -e "const a=require('./app.json'), e=require('./eas.json'); console.assert(a.expo.name==='LexiFlow' && e.build.preview.android.buildType==='apk');"`
 
 ### T03 — Configure Jest + `ts-jest` & Root `Makefile`
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `jest.config.js`, `Makefile`, `package.json` (`"test": "jest"` script)
 - **Acceptance Criteria:**
   - `jest` + `ts-jest` + `@types/jest` installed and configured for pure TypeScript unit/SQL tests under `tests/`.
@@ -60,7 +60,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `make -n dev && make -n test && make -n release && npx jest --passWithNoTests`
 
 ### T04 — Define Core TypeScript Domain & Database Types
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/types/vocab.ts`
 - **Acceptance Criteria:**
   - Defines `VocabInput` (11-field JSON contract), `VocabRow` (DB row), `VocabEntry` (hydrated UI model with parsed arrays), `VocabStatus` (`'new' | 'learning' | 'mastered'`), `Sm2Rating` (`'again' | 'hard' | 'good' | 'easy'`), `ReviewMode` (`'sm2' | 'mountain' | 'quiz'`), `ReviewLogRow`, `MountainSessionRow`, `SettingsMap`, `ThemeMode`, `OneWordFrontMode`, `ImportDryRunResult`, and `BackupPayload`.
@@ -352,3 +352,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | Date (Local) | Completed Tasks | Notes / Next Task |
 | :--- | :--- | :--- |
 | 2027-01-01 | Planning (`docs/architecture-notes.md`, `docs/task-tracker.md`) | Ready to begin autonomous execution at **T01** (`Phase 0`). |
+| 2027-01-01 | **T01** | Expo SDK 58.1.5 + strict TS + core native packages installed; `expo-doctor` 20/20 passed. Next: **T02**. |
+| 2027-01-01 | **T02** | Stealth `app.json`, `eas.json`, and minimalist PNG icons generated and verified. Next: **T03**. |
+| 2027-01-01 | **T03** | Jest + `ts-jest` and root `Makefile` (`dev`, `test`, `release`) configured and verified. Next: **T04**. |
+| 2027-01-01 | **T04** | Core domain & DB types defined in `src/types/vocab.ts`; Phase 0 complete (`expo-doctor` 20/20, `tsc` clean). Next: **T05**. |
