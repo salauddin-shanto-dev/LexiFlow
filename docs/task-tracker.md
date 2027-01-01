@@ -18,7 +18,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | Phase | Scope | Tasks | Done | Status |
 | :--- | :--- | :---: | :---: | :--- |
 | **Phase 0** | Scaffold, Expo SDK 58 Config, `eas.json` & `Makefile` | 4 (`T01`–`T04`) | 4 / 4 | `[x] DONE` |
-| **Phase 1** | SQLite WAL DB, DDL, Domain Logic, Repos & Unit Tests | 9 (`T05`–`T13`) | 0 / 9 | `[ ] TODO` |
+| **Phase 1** | SQLite WAL DB, DDL, Domain Logic, Repos & Unit Tests | 9 (`T05`–`T13`) | 9 / 9 | `[x] DONE` |
 | **Phase 2** | Theme, Stealth UI Primitives & Bangla Typography | 3 (`T14`–`T16`) | 0 / 3 | `[ ] TODO` |
 | **Phase 3** | Study Tab + SM-2 + Mountain Auto-Assignment | 2 (`T17`–`T18`) | 0 / 2 | `[ ] TODO` |
 | **Phase 4** | Mountain Tab + Smart Rotation + SM-2 Sync | 2 (`T19`–`T20`) | 0 / 2 | `[ ] TODO` |
@@ -26,7 +26,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | **Phase 6** | Library Tab + Word Detail + Quick Add Modal | 3 (`T23`–`T25`) | 0 / 3 | `[ ] TODO` |
 | **Phase 7** | Settings, Smart JSON Importer & 4-Table Backup/Restore | 3 (`T26`–`T28`) | 0 / 3 | `[ ] TODO` |
 | **Phase 8** | Final Verification & Stealth Audit | 2 (`T29`–`T30`) | 0 / 2 | `[ ] TODO` |
-| **Total** | **LexiFlow V1 Complete** | **30** | **4 / 30** | **13%** |
+| **Total** | **LexiFlow V1 Complete** | **30** | **13 / 30** | **43%** |
 
 ---
 
@@ -71,7 +71,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 1: SQLite WAL DB, DDL, Domain Logic, Repositories & Unit Tests
 
 ### T05 — SQLite WAL Schema DDL, `DbAdapter`, `DatabaseProvider` & Test Helper
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/db/schema.ts`, `src/db/adapter.ts`, `src/db/context.tsx`, `tests/helpers/sqliteTestAdapter.ts`
 - **Acceptance Criteria:**
   - `schema.ts` defines all 4 tables (`vocab`, `review_logs` with `ON DELETE CASCADE`, `mountain_sessions` with `UNIQUE(session_date, mountain_group)`, `settings`), all 6 required indexes, `CURRENT_SCHEMA_VERSION = 1`, and the 6 default `settings` rows.
@@ -81,7 +81,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T06 — Normalization, `serial_num` Utilities & Exact Comma-Token SQL Matcher
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/domain/normalize.ts`, `tests/normalize.test.ts`
 - **Acceptance Criteria:**
   - Implements `normalizeWord`, `parseSerialNum`, `formatSerial` (≥ 4-digit zero-pad), `extractLetter` (first alphabetic char uppercase), `parseTokens`, `canonicalizeTokens` (case-insensitive dedup joined with `", "` or `null`), `unionTokens`, `unionStringArray`, and `buildTokenMatchSql(column)`.
@@ -89,7 +89,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx jest tests/normalize.test.ts && npx tsc --noEmit`
 
 ### T07 — Pure SM-2 Spaced Repetition Engine + Unit Tests
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/domain/sm2.ts`, `tests/sm2.test.ts`
 - **Acceptance Criteria:**
   - Implements exact SM-2 formulas for `again`, `hard`, `good`, `easy`:
@@ -101,7 +101,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx jest tests/sm2.test.ts && npx tsc --noEmit`
 
 ### T08 — Pure Mountain Group Rollover & Smart Rotation Engine + Unit Tests
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/domain/mountain.ts`, `tests/mountain.test.ts`
 - **Acceptance Criteria:**
   - Implements `computeNextMountainGroup(latestGroup, latestGroupCount, groupSize)`, `getLocalDateString(date)`, `getLocalDayBoundsIso(date)`, and `selectSmartRotationGroups(allGroupNumbers, localDateStr)`.
@@ -110,7 +110,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx jest tests/mountain.test.ts && npx tsc --noEmit`
 
 ### T09 — `settingsRepo` & `vocabRepo` + SQL Integration Tests
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/db/repositories/settingsRepo.ts`, `src/db/repositories/vocabRepo.ts`, `tests/vocabRepo.test.ts`
 - **Acceptance Criteria:**
   - `settingsRepo`: `getSettings`, `updateSetting` with typed parsing & defaults.
@@ -123,7 +123,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx jest tests/vocabRepo.test.ts && npx tsc --noEmit`
 
 ### T10 — `mountainRepo` + SQL Integration Tests
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/db/repositories/mountainRepo.ts`, `tests/mountainRepo.test.ts`
 - **Acceptance Criteria:**
   - `getMountainOverview(localDateStr)`: all learned groups (`mountain_group IS NOT NULL`) with word counts and today's revision completion status (`revisedTodayCount / totalGroups`).
@@ -133,7 +133,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx jest tests/mountainRepo.test.ts && npx tsc --noEmit`
 
 ### T11 — Pure Quiz MCQ Generator & `quizRepo` + Unit Tests
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/domain/quiz.ts`, `src/db/repositories/quizRepo.ts`, `tests/quiz.test.ts`
 - **Acceptance Criteria:**
   - Supports `meaning`, `synonym`, `antonym`, and `mixed` modes.
@@ -144,7 +144,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx jest tests/quiz.test.ts && npx tsc --noEmit`
 
 ### T12 — Smart JSON Importer (Dry-Run & Non-Destructive Merge) + 1,249-Row Dataset Test
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/domain/importer.ts`, `src/db/repositories/dataRepo.ts` (import section), `tests/importer.test.ts`
 - **Acceptance Criteria:**
   - Dry-run deduplicates within the incoming JSON batch first and categorizes rows into **New**, **Merged**, **Skipped**, and **Invalid**.
@@ -153,7 +153,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx jest tests/importer.test.ts && npx tsc --noEmit`
 
 ### T13 — 4-Table Backup/Restore Validator & Transactional Round-Trip + Tests
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/domain/backup.ts`, `src/db/repositories/dataRepo.ts` (backup/restore section), `tests/backup.test.ts`
 - **Acceptance Criteria:**
   - `exportAllTables` serializes `vocab`, `review_logs`, `mountain_sessions`, `settings` with `{ app: "LexiFlow", schema_version: 1, exported_at, tables }`.
@@ -356,3 +356,12 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | 2027-01-01 | **T02** | Stealth `app.json`, `eas.json`, and minimalist PNG icons generated and verified. Next: **T03**. |
 | 2027-01-01 | **T03** | Jest + `ts-jest` and root `Makefile` (`dev`, `test`, `release`) configured and verified. Next: **T04**. |
 | 2027-01-01 | **T04** | Core domain & DB types defined in `src/types/vocab.ts`; Phase 0 complete (`expo-doctor` 20/20, `tsc` clean). Next: **T05**. |
+| 2027-01-01 | **T05** | SQLite WAL schema (4 tables, 6 indexes), `DbAdapter` write queue, `DatabaseProvider`, and `node:sqlite` test adapter complete. Next: **T06**. |
+| 2027-01-01 | **T06** | Normalization, `serial_num` utils & `instr()` token SQL matcher implemented and verified (5/5 tests). Next: **T07**. |
+| 2027-01-01 | **T07** | Pure SM-2 engine implemented and verified (7/7 tests). Next: **T08**. |
+| 2027-01-01 | **T08** | Pure Mountain rollover & Smart Rotation engine implemented and verified (5/5 tests). Next: **T09**. |
+| 2027-01-01 | **T09** | `settingsRepo` & `vocabRepo` implemented and verified with real SQLite integration tests (4/4). Next: **T10**. |
+| 2027-01-01 | **T10** | `mountainRepo` implemented and verified with SQLite integration tests (2/2). Next: **T11**. |
+| 2027-01-01 | **T11** | Quiz MCQ generator & `quizRepo` implemented and verified (empty-antonym skip & zero distractor overlap). Next: **T12**. |
+| 2027-01-01 | **T12** | Smart JSON Importer verified on real 1,249-row dataset with idempotent re-import & non-destructive merge. Next: **T13**. |
+| 2027-01-01 | **T13** | 4-table backup/restore validator & transactional round-trip verified; Phase 1 complete (8 suites, 27/27 tests, `make test` clean). Next: **T14**. |
