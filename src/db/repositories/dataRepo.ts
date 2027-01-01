@@ -1,5 +1,9 @@
 import type { DbAdapter } from '../adapter';
-import { CURRENT_SCHEMA_VERSION, DEFAULT_SETTINGS_ENTRIES } from '../schema';
+import {
+  CURRENT_CORE_SEED_VERSION,
+  CURRENT_SCHEMA_VERSION,
+  DEFAULT_SETTINGS_ENTRIES,
+} from '../schema';
 import { validateBackupPayload } from '../../domain/backup';
 import { analyzeImportBatch } from '../../domain/importer';
 import { canonicalizeTokens, formatSerial } from '../../domain/normalize';
@@ -141,6 +145,11 @@ export async function restoreAllTables(db: DbAdapter, rawPayload: unknown): Prom
     for (const s of payload.tables.settings) {
       await db.runAsync('INSERT INTO settings (key, value) VALUES (?, ?)', [s.key, s.value]);
     }
+    // Prevent restored older backups (that predate core_seed_version) from re-seeding
+    await db.runAsync(
+      "INSERT OR IGNORE INTO settings (key, value) VALUES ('core_seed_version', ?)",
+      [String(CURRENT_CORE_SEED_VERSION)],
+    );
     // Backfill any missing default settings
     for (const [key, value] of DEFAULT_SETTINGS_ENTRIES) {
       await db.runAsync('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', [key, value]);

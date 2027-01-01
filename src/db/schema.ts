@@ -1,4 +1,5 @@
 export const CURRENT_SCHEMA_VERSION = 1;
+export const CURRENT_CORE_SEED_VERSION = 1;
 
 export const DEFAULT_SETTINGS_ENTRIES: ReadonlyArray<readonly [string, string]> = [
   ['daily_new_limit', '10'],
@@ -7,6 +8,7 @@ export const DEFAULT_SETTINGS_ENTRIES: ReadonlyArray<readonly [string, string]> 
   ['theme', 'system'],
   ['one_word_front_mode', 'meaning'],
   ['schema_version', String(CURRENT_SCHEMA_VERSION)],
+  ['core_seed_version', '0'],
 ];
 
 export const PRAGMA_INIT_SQL = `

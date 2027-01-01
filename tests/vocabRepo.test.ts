@@ -23,6 +23,7 @@ describe('settingsRepo & vocabRepo SQL integration', () => {
         theme: 'system',
         one_word_front_mode: 'meaning',
         schema_version: 1,
+        core_seed_version: 0,
       });
 
       await updateSetting(db, 'daily_new_limit', 20);

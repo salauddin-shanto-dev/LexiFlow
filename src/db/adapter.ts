@@ -1,5 +1,6 @@
 import type { SQLiteBindValue, SQLiteDatabase } from 'expo-sqlite';
 import { DEFAULT_SETTINGS_ENTRIES, PRAGMA_INIT_SQL, SCHEMA_DDL } from './schema';
+import { seedCoreLexiconIfNeeded } from './seeder';
 
 export type SqlParam = string | number | null | Uint8Array;
 
@@ -22,6 +23,7 @@ export async function initDatabase(db: SQLiteDatabase): Promise<void> {
   for (const [key, value] of DEFAULT_SETTINGS_ENTRIES) {
     await db.runAsync('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', [key, value]);
   }
+  await seedCoreLexiconIfNeeded(createExpoDbAdapter(db));
 }
 
 export function createExpoDbAdapter(db: SQLiteDatabase): DbAdapter {

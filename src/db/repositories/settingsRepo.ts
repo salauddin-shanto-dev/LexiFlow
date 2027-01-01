@@ -15,12 +15,19 @@ const DEFAULT_SETTINGS: SettingsMap = {
   theme: 'system',
   one_word_front_mode: 'meaning',
   schema_version: CURRENT_SCHEMA_VERSION,
+  core_seed_version: 0,
 };
 
 function parsePositiveInt(raw: string | undefined, fallback: number): number {
   if (!raw) return fallback;
   const n = Number.parseInt(raw, 10);
   return Number.isFinite(n) && n >= 1 ? n : fallback;
+}
+
+function parseNonNegativeInt(raw: string | undefined, fallback: number): number {
+  if (raw === undefined) return fallback;
+  const n = Number.parseInt(raw, 10);
+  return Number.isFinite(n) && n >= 0 ? n : fallback;
 }
 
 function parseBool(raw: string | undefined, fallback: boolean): boolean {
@@ -55,6 +62,10 @@ export async function getSettings(db: DbAdapter): Promise<SettingsMap> {
     theme: parseTheme(map.get('theme')),
     one_word_front_mode: parseFrontMode(map.get('one_word_front_mode')),
     schema_version: parsePositiveInt(map.get('schema_version'), DEFAULT_SETTINGS.schema_version),
+    core_seed_version: parseNonNegativeInt(
+      map.get('core_seed_version'),
+      DEFAULT_SETTINGS.core_seed_version,
+    ),
   };
 }
 
@@ -66,6 +77,8 @@ export async function updateSetting<K extends SettingKey>(
   let serialized: string;
   if (key === 'daily_new_limit' || key === 'mountain_group_size' || key === 'schema_version') {
     serialized = String(Math.max(1, Math.floor(Number(value))));
+  } else if (key === 'core_seed_version') {
+    serialized = String(Math.max(0, Math.floor(Number(value))));
   } else if (key === 'mountain_sync_sm2') {
     serialized = value ? 'true' : 'false';
   } else {

@@ -26,8 +26,8 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | **Phase 6** | Library Tab + Word Detail + Quick Add Modal | 3 (`T23`–`T25`) | 3 / 3 | `[x] DONE` |
 | **Phase 7** | Settings, Smart JSON Importer & 4-Table Backup/Restore | 3 (`T26`–`T28`) | 3 / 3 | `[x] DONE` |
 | **Phase 8** | Final Verification & Stealth Audit | 2 (`T29`–`T30`) | 2 / 2 | `[x] DONE` |
-| **Phase 9** | Pre-Bundled Core Lexicon Auto-Seeding (Zero-Setup First Launch) | 3 (`T31`–`T33`) | 0 / 3 | `[ ] TODO` |
-| **Total** | **LexiFlow V1 Complete** | **33** | **30 / 33** | **91%** |
+| **Phase 9** | Pre-Bundled Core Lexicon Auto-Seeding (Zero-Setup First Launch) | 3 (`T31`–`T33`) | 3 / 3 | `[x] DONE` |
+| **Total** | **LexiFlow V1 Complete** | **33** | **33 / 33** | **100%** |
 
 ---
 
@@ -351,7 +351,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 9: Pre-Bundled Core Lexicon Auto-Seeding (Zero-Setup First Launch)
 
 ### T31 — Bundle Stealth Core Lexicon Asset & `core_seed_version` Schema Setting
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `assets/data/core_lexicon.json`, `src/db/schema.ts`, `src/types/vocab.ts`, `src/db/repositories/settingsRepo.ts`
 - **Acceptance Criteria:**
   - Copy `dataset/bcs_core_vocab_complete.json` to stealth path `assets/data/core_lexicon.json` (1,249 rows, zero `bcs`/exam references in file path or imports).
@@ -360,7 +360,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T32 — Implement Atomic First-Launch Auto-Seeder in `initDatabase` & Restore Guard
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/db/seeder.ts`, `src/db/adapter.ts`, `src/db/repositories/dataRepo.ts`
 - **Acceptance Criteria:**
   - `src/db/seeder.ts` exports `seedCoreLexiconIfNeeded(db, seedItems?)`: checks `settings.core_seed_version < CURRENT_CORE_SEED_VERSION`; when needed, runs non-destructive `analyzeImportBatch` + transactional insert/merge of `assets/data/core_lexicon.json` and updates `core_seed_version = '1'` atomically inside a single write transaction.
@@ -369,7 +369,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T33 — Unit/SQL Tests for Auto-Seeding, Idempotency, Backup Compatibility & Stealth Audit
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `tests/seeder.test.ts`
 - **Acceptance Criteria:**
   - Verifies fresh DB auto-seeds all 1,249 entries in `serial_num` order (`1..1249`) and sets `core_seed_version = 1`.
@@ -409,3 +409,4 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | 2027-01-01 | **T26–T28** | Settings preferences, Smart JSON Importer (`File`/`Paths` + `ImportPreviewModal`), and 1-click 4-table Backup/Restore complete; Phase 7 verified (`make test`). Next: **T29**. |
 | 2027-01-01 | **T29–T30** | Stealth audit passed, `expo-doctor` 20/20, `make test` 8/8 suites (27/27 tests), Android Hermes bundle export clean, `make release` ready. **All 30/30 tasks complete.** |
 | 2027-01-01 | **Phase 9 Planning** | Added Pre-Bundled Core Lexicon Auto-Seeding (`T31`–`T33`) to requirements, architecture notes, and task tracker. Ready to implement on confirmation. |
+| 2027-01-01 | **T31–T33** | Bundled `assets/data/core_lexicon.json`, wired atomic `seedCoreLexiconIfNeeded` into `initDatabase`, guarded `restoreAllTables`, and verified `tests/seeder.test.ts` (9/9 suites, 30/30 tests, `expo-doctor` 20/20, stealth audit & Android bundle export clean). **All 33/33 tasks complete.** |

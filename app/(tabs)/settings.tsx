@@ -56,6 +56,7 @@ export default function SettingsScreen() {
     theme: 'system',
     one_word_front_mode: 'meaning',
     schema_version: 1,
+    core_seed_version: 1,
   });
   const [vocabCount, setVocabCount] = useState(0);
 

@@ -114,6 +114,7 @@ export interface SettingsMap {
   theme: ThemeMode;
   one_word_front_mode: OneWordFrontMode;
   schema_version: number;
+  core_seed_version: number;
 }
 
 export type SettingKey = keyof SettingsMap;
