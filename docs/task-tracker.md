@@ -24,9 +24,9 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | **Phase 4** | Mountain Tab + Smart Rotation + SM-2 Sync | 2 (`T19`–`T20`) | 2 / 2 | `[x] DONE` |
 | **Phase 5** | Quiz Tab (4-Option MCQ) | 2 (`T21`–`T22`) | 2 / 2 | `[x] DONE` |
 | **Phase 6** | Library Tab + Word Detail + Quick Add Modal | 3 (`T23`–`T25`) | 3 / 3 | `[x] DONE` |
-| **Phase 7** | Settings, Smart JSON Importer & 4-Table Backup/Restore | 3 (`T26`–`T28`) | 0 / 3 | `[ ] TODO` |
+| **Phase 7** | Settings, Smart JSON Importer & 4-Table Backup/Restore | 3 (`T26`–`T28`) | 3 / 3 | `[x] DONE` |
 | **Phase 8** | Final Verification & Stealth Audit | 2 (`T29`–`T30`) | 0 / 2 | `[ ] TODO` |
-| **Total** | **LexiFlow V1 Complete** | **30** | **25 / 30** | **83%** |
+| **Total** | **LexiFlow V1 Complete** | **30** | **28 / 30** | **93%** |
 
 ---
 
@@ -299,14 +299,14 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 7: Settings, Smart JSON Importer & 4-Table Backup/Restore
 
 ### T26 — Settings Preferences Controls
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/settings.tsx`
 - **Acceptance Criteria:**
   - Persists and immediately applies `daily_new_limit` (numeric stepper/input), `mountain_group_size` (numeric stepper/input), `mountain_sync_sm2` (switch), `one_word_front_mode` (`"meaning"` / `"word"` segmented toggle), and `theme` (`light` / `dark` / `system`).
 - **Verification:** `npx tsc --noEmit`
 
 ### T27 — Smart JSON Importer UI (Dry-Run Preview + Transactional Merge)
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/settings.tsx`, `src/components/ImportPreviewModal.tsx`
 - **Acceptance Criteria:**
   - Uses `expo-document-picker` with `copyToCacheDirectory: true` and `type: ['application/json', 'text/plain', '*/*']`.
@@ -316,7 +316,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit && npm test`
 
 ### T28 — 1-Click Full Backup Export & Atomic 4-Table Restore UI
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/settings.tsx`
 - **Acceptance Criteria:**
   - **Export:** Calls `dataRepo.exportAllTables()`, writes `lexiflow-backup-YYYYMMDD-HHMMSS.json` using `new File(Paths.cache, filename)`, and opens Android share sheet via `Sharing.shareAsync(file.uri, { mimeType: 'application/json' })`.
@@ -372,3 +372,4 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | 2027-01-01 | **T19–T20** | Mountain overview (All Groups / Smart Rotation) and active-recall group drill (`Knew it`/`Forgot`, SM-2 sync, Re-drill Forgot, Finish Session) complete; Phase 4 verified (`make test`). Next: **T21**. |
 | 2027-01-01 | **T21–T22** | Quiz setup (type, batch, learned-only, tokenized filters) and 4-option MCQ runner + score summary complete; Phase 5 verified (`make test`). Next: **T23**. |
 | 2027-01-01 | **T23–T25** | Virtualized Library tab, Word Detail & Inline Edit screen, and Quick Add Modal with duplicate Jump/Merge detection complete; Phase 6 verified (`make test`). Next: **T26**. |
+| 2027-01-01 | **T26–T28** | Settings preferences, Smart JSON Importer (`File`/`Paths` + `ImportPreviewModal`), and 1-click 4-table Backup/Restore complete; Phase 7 verified (`make test`). Next: **T29**. |
