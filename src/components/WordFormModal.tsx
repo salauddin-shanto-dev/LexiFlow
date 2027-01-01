@@ -12,6 +12,7 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDb } from '../db/context';
 import {
   createWord,
@@ -45,6 +46,7 @@ export function WordFormModal({
   const db = useDb();
   const { theme } = useTheme();
   const c = theme.colors;
+  const insets = useSafeAreaInsets();
 
   const isEdit = Boolean(initialEntry);
 
@@ -168,7 +170,15 @@ export function WordFormModal({
         style={[styles.container, { backgroundColor: c.bg }]}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-        <View style={[styles.header, { borderBottomColor: c.border }]}>
+        <View
+          style={[
+            styles.header,
+            {
+              borderBottomColor: c.border,
+              paddingTop: Math.max(insets.top, 14),
+            },
+          ]}
+        >
           <Pressable onPress={onClose} hitSlop={10}>
             <Ionicons name="close" size={24} color={c.text} />
           </Pressable>
@@ -179,7 +189,10 @@ export function WordFormModal({
         </View>
 
         <ScrollView
-          contentContainerStyle={styles.form}
+          contentContainerStyle={[
+            styles.form,
+            { paddingBottom: Math.max(insets.bottom, 20) + 24 },
+          ]}
           keyboardShouldPersistTaps="handled"
         >
           <FieldLabel label="WORD *" />

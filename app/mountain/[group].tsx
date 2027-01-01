@@ -10,6 +10,7 @@ import {
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BanglaText } from '../../src/components/BanglaText';
 import { Button } from '../../src/components/Button';
 import { Card } from '../../src/components/Card';
@@ -33,6 +34,7 @@ export default function MountainGroupScreen() {
   const router = useRouter();
   const { theme } = useTheme();
   const c = theme.colors;
+  const insets = useSafeAreaInsets();
 
   const [loading, setLoading] = useState(true);
   const [words, setWords] = useState<VocabEntry[]>([]);
@@ -258,7 +260,11 @@ export default function MountainGroupScreen() {
           <View
             style={[
               styles.bottomBar,
-              { backgroundColor: c.surface, borderTopColor: c.border },
+              {
+                backgroundColor: c.surface,
+                borderTopColor: c.border,
+                paddingBottom: Math.max(insets.bottom, 12) + 4,
+              },
             ]}
           >
             <Button

@@ -11,6 +11,7 @@ import {
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BanglaText } from '../../src/components/BanglaText';
 import { Button } from '../../src/components/Button';
 import { Card } from '../../src/components/Card';
@@ -30,6 +31,7 @@ export default function WordDetailScreen() {
   const router = useRouter();
   const { theme } = useTheme();
   const c = theme.colors;
+  const insets = useSafeAreaInsets();
 
   const [loading, setLoading] = useState(true);
   const [entry, setEntry] = useState<VocabEntry | null>(null);
@@ -119,7 +121,12 @@ export default function WordDetailScreen() {
         }}
       />
 
-      <ScrollView contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: Math.max(insets.bottom, 16) + 24 },
+        ]}
+      >
         <Card style={styles.mainCard}>
           <View style={styles.topRow}>
             <View style={styles.pillRow}>
