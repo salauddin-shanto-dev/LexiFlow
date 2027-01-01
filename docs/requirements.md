@@ -13,7 +13,7 @@
 ## 2. Tech Stack & Packages
 - **Core:** Expo SDK 58 (stable), React Native, TypeScript, `expo-router`
 - **Database:** `expo-sqlite` (WAL mode, foreign keys enabled)
-- **File & Native Utilities:** `expo-document-picker`, `expo-file-system`, `expo-sharing`, `expo-haptics`, `@expo/vector-icons`, `react-native-safe-area-context`
+- **File & Native Utilities:** `expo-document-picker`, `expo-file-system`, `expo-sharing`, `expo-haptics`, `expo-speech`, `@expo/vector-icons`, `react-native-safe-area-context`
 - **Testing:** Jest + `ts-jest` (unit tests for SM-2 math, Mountain rotation, token filtering, JSON merge logic)
 - **Build & Distribution:**
   - Dev live testing on Android via **Expo Go** (`make dev`).
@@ -65,6 +65,8 @@
 * `one_word_front_mode`: `"meaning"`
 * `schema_version`: `"1"`
 * `core_seed_version`: `"0"` (bumped to `"1"` atomically once the pre-bundled core lexicon is seeded)
+* `tts_language`: `"en-US"` (`"en-US"` | `"en-GB"`)
+* `tts_rate`: `"0.9"` (configurable speech speed, e.g. `0.75` / `0.9` / `1.0`)
 
 
 
@@ -148,7 +150,15 @@
 * **Restore:** Picks backup `.json`, validates structure, confirms destructive overwrite via alert dialog, and restores all 4 tables atomically inside a single SQLite transaction.
 
 
-* **Preferences:** Controls for `daily_new_limit`, `mountain_group_size`, `mountain_sync_sm2`, `one_word_front_mode`, and `theme` (`light` | `dark` | `system`).
+* **Preferences:** Controls for `daily_new_limit`, `mountain_group_size`, `mountain_sync_sm2`, `one_word_front_mode`, `theme` (`light` | `dark` | `system`), and **Pronunciation** (`tts_language` US/UK accent, `tts_rate` speech speed, plus a compact "Preview Voice" button).
+
+### Cross-Cutting: 100% Offline Tap-to-Pronounce Audio (`expo-speech`)
+
+* **Reusable `<SpeakButton />`:** Minimalist speaker icon (`volume-medium-outline`) styled with theme tokens. Calls `Speech.stop()` before `Speech.speak(text, { language, rate })` so rapid taps never overlap, calls `e.stopPropagation()` so tapping it never flips cards or expands/collapses rows, respects Android media volume, and fails silently if TTS is unavailable.
+* **Study Tab:** Shown on card front **only** when `word` is visible (never shown on front when `category === 'One-Word'` and `one_word_front_mode === 'meaning'`), and always shown next to `word` on card back. Calls `Speech.stop()` on card advance, rating, or screen unmount.
+* **Mountain Tab:** Shown next to each word inside a group row (tapping speaks without toggling reveal). Calls `Speech.stop()` on screen unmount.
+* **Library Tab (Word Detail):** Shown next to `word` in the Word Detail screen. Calls `Speech.stop()` on screen unmount / edit modal close.
+* **Existing-DB & Backup Compatibility:** `tts_language` and `tts_rate` are seeded via `INSERT OR IGNORE` on DB init, resolved with safe fallback defaults in `settingsRepo`, and preserved/backfilled cleanly during 4-table Backup & Restore without breaking older backups.
 
 ## 6. Project Structure & Automation (`Makefile` + `eas.json`)
 
@@ -167,3 +177,4 @@
 3. On a fresh install, the pre-bundled 1,249-word core collection auto-seeds cleanly in `serial_num` order (`1..1249`) without manual import; subsequent launches skip seeding in O(1), and re-importing `bcs_core_vocab_complete.json` via Settings reports 0 New and never alters SM-2/Mountain state.
 4. Zero exam/BCS/test strings appear anywhere in app UI, `app.json`, or icons.
 5. `make dev` launches Expo Go cleanly and `make release` is wired to output an `.apk` into `releases/`.
+6. Offline Tap-to-Pronounce (`expo-speech`) speaks English words using persisted `tts_language` and `tts_rate` without flipping cards or expanding Mountain rows, stops audio cleanly on navigation/card change, and upgrades existing databases & older backups safely.

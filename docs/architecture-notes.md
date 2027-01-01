@@ -8,7 +8,7 @@ Pre-implementation engineering analysis validating [requirements.md](file:///hom
 
 ### Verified Compatibility
 - **Runtime Baseline:** Expo SDK 58 (stable) ships with **React Native 0.88**, **React 19.3.0**, Android `compileSdkVersion = 37`, `targetSdkVersion = 36`, and requires **Node.js ≥ 22.13** (local `nvm` has `v22.14.0`; pin `.nvmrc` to `22` so builds never fall back to Node 20).
-- **Expo Go Parity:** Every required native package (`expo-router`, `expo-sqlite`, `expo-document-picker`, `expo-file-system`, `expo-sharing`, `expo-haptics`, `@expo/vector-icons`, `react-native-safe-area-context`) is a core Expo Go module. Zero custom native code or config plugins are needed.
+- **Expo Go Parity:** Every required native package (`expo-router`, `expo-sqlite`, `expo-document-picker`, `expo-file-system`, `expo-sharing`, `expo-haptics`, `expo-speech`, `@expo/vector-icons`, `react-native-safe-area-context`) is a core Expo Go module. Zero custom native code or config plugins are needed.
 - **Standalone APK Distribution:** EAS Build `preview` profile with `"distribution": "internal"` and `"android": { "buildType": "apk" }` produces an installable `.apk` in the cloud with zero local Android Studio / Gradle dependency.
 
 ### Package Pinning & SDK 58 Pitfalls to Watch
@@ -112,6 +112,20 @@ Audit of [bcs_core_vocab_complete.json](file:///home/salauddin-shanto/projects/L
      - **Existing install upgrade:** Non-destructive merge fills only missing words/fields and never alters SM-2 or Mountain state.
      - **Subsequent launches:** O(1) setting check skips seeding instantly; words the user intentionally deletes stay deleted.
      - **Backup/Restore:** `restoreAllTables` preserves `core_seed_version` from the backup (and sets it to `CURRENT_CORE_SEED_VERSION` if restoring an older v1 backup that predates the key) so restored databases never unexpectedly re-seed.
+
+9. **100% Offline Tap-to-Pronounce Audio (`expo-speech`)**
+   - **Expo Go & APK Parity:** `expo-speech` ships in Expo Go and uses Android's built-in offline `TextToSpeech` engine with zero network calls, zero extra permissions, and zero config plugins. Install strictly via `npx expo install expo-speech`.
+   - **Existing-DB Migration & Backup Safety:**
+     - Add `['tts_language', 'en-US']` and `['tts_rate', '0.9']` to `DEFAULT_SETTINGS_ENTRIES` in `src/db/schema.ts` (applied via `INSERT OR IGNORE` in `initDatabase` so existing on-device databases receive the new keys automatically without wiping user settings).
+     - `src/db/repositories/settingsRepo.ts` validates and falls back safely to `'en-US'` and `0.9` (clamped to `[0.5, 1.5]`) if keys are absent or malformed.
+     - `restoreAllTables` in `src/db/repositories/dataRepo.ts` backfills missing `DEFAULT_SETTINGS_ENTRIES` via `INSERT OR IGNORE`, ensuring older v1 backups that predate `tts_language`/`tts_rate` restore cleanly without errors.
+   - **Touch Isolation & Non-Overlapping Playback:**
+     - Keep speech option normalization and safe `speakWord` / `stopSpeaking` wrappers in `src/domain/speech.ts` (unit-testable in Node via mocked `expo-speech`).
+     - `<SpeakButton />` always calls `Speech.stop()` before `Speech.speak(text, { language, rate })` inside a `try/catch` (failing silently if TTS is unavailable and naturally respecting Android media volume).
+     - On press, `<SpeakButton />` invokes `e.stopPropagation()` so tapping the speaker inside a pressable flashcard or Mountain row never flips the card or expands/collapses the row.
+   - **Audio Lifecycle Cleanup:**
+     - Call `stopSpeaking()` (`Speech.stop()`) on Study card advance/rating/unmount, Mountain group screen unmount, and Word Detail screen unmount / modal close so audio never bleeds across cards or screens.
+     - On Study card front, render `<SpeakButton />` **only** when `word` is shown (never when `category === 'One-Word'` and `one_word_front_mode === 'meaning'`).
 
 ---
 

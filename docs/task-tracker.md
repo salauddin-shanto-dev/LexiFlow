@@ -27,7 +27,8 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | **Phase 7** | Settings, Smart JSON Importer & 4-Table Backup/Restore | 3 (`T26`–`T28`) | 3 / 3 | `[x] DONE` |
 | **Phase 8** | Final Verification & Stealth Audit | 2 (`T29`–`T30`) | 2 / 2 | `[x] DONE` |
 | **Phase 9** | Pre-Bundled Core Lexicon Auto-Seeding (Zero-Setup First Launch) | 3 (`T31`–`T33`) | 3 / 3 | `[x] DONE` |
-| **Total** | **LexiFlow V1 Complete** | **33** | **33 / 33** | **100%** |
+| **Phase 10** | Offline Tap-to-Pronounce Audio (`expo-speech`) | 6 (`T34`–`T39`) | 0 / 6 | `[ ] TODO` |
+| **Total** | **LexiFlow V1 + Post-V1** | **39** | **33 / 39** | **85%** |
 
 ---
 
@@ -381,6 +382,64 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 
 ---
 
+## Phase 10: Offline Tap-to-Pronounce Audio (`expo-speech`)
+
+### T34 — Install `expo-speech` (SDK 58) & Extend Settings Types / Schema Defaults
+- **Status:** `[ ] TODO`
+- **Files:** `package.json`, `package-lock.json`, `src/types/vocab.ts`, `src/db/schema.ts`
+- **Acceptance Criteria:**
+  - Install `expo-speech` via `npx expo install expo-speech` (aligned to Expo SDK 58, passes `npx expo-doctor@latest`).
+  - Add `TtsLanguage = 'en-US' | 'en-GB'` and `tts_language: TtsLanguage`, `tts_rate: number` to `SettingsMap` in `src/types/vocab.ts`.
+  - Add `['tts_language', 'en-US']` and `['tts_rate', '0.9']` to `DEFAULT_SETTINGS_ENTRIES` in `src/db/schema.ts` (seeded via `INSERT OR IGNORE` for existing-DB compatibility).
+- **Verification:** `npx expo-doctor@latest && npx tsc --noEmit`
+
+### T35 — Persist `tts_language` & `tts_rate` in `settingsRepo` + Existing-DB & Backup Tests
+- **Status:** `[ ] TODO`
+- **Files:** `src/db/repositories/settingsRepo.ts`, `tests/vocabRepo.test.ts`, `tests/backup.test.ts`
+- **Acceptance Criteria:**
+  - `getSettings` safely parses `tts_language` (fallback `'en-US'`) and `tts_rate` (clamped `[0.5, 1.5]`, fallback `0.9`), and `updateSetting` persists both keys cleanly.
+  - `tests/vocabRepo.test.ts` verifies defaults, updates, and safe fallback when keys are absent in an existing DB.
+  - `tests/backup.test.ts` verifies restoring an older backup lacking `tts_language`/`tts_rate` succeeds and backfills defaults via `dataRepo.restoreAllTables`.
+- **Verification:** `npx jest tests/vocabRepo.test.ts tests/backup.test.ts && npx tsc --noEmit`
+
+### T36 — TTS Utility (`src/domain/speech.ts`) & Reusable `<SpeakButton />` + Unit Tests
+- **Status:** `[ ] TODO`
+- **Files:** `src/domain/speech.ts`, `src/components/SpeakButton.tsx`, `tests/speech.test.ts`
+- **Acceptance Criteria:**
+  - `src/domain/speech.ts` exports `speakWord(text, { language, rate })` (always calls `Speech.stop()` before `Speech.speak(...)`, trims empty input, catches errors silently) and `stopSpeaking()`.
+  - `src/components/SpeakButton.tsx` renders minimalist `volume-medium-outline` icon matching Light/Dark theme tokens, calls `e.stopPropagation()` on press so parent cards/rows never toggle, and triggers `speakWord` with current `tts_language`/`tts_rate` (or passed overrides).
+  - `tests/speech.test.ts` mocks `expo-speech` to verify `stop()` precedes `speak()`, empty text is a no-op, options pass through cleanly, and TTS exceptions fail silently.
+- **Verification:** `npx jest tests/speech.test.ts && npx tsc --noEmit`
+
+### T37 — Integrate `<SpeakButton />` & `stopSpeaking()` Lifecycle into Study, Mountain & Library Detail
+- **Status:** `[ ] TODO`
+- **Files:** `src/components/Flashcard.tsx`, `app/(tabs)/index.tsx`, `app/mountain/[group].tsx`, `app/word/[id].tsx`
+- **Acceptance Criteria:**
+  - **Study (`Flashcard.tsx` & `app/(tabs)/index.tsx`):** Shows `<SpeakButton />` on front ONLY when `word` is displayed (never on `One-Word` front when `one_word_front_mode === 'meaning'`), and always next to `word` on back. Calls `stopSpeaking()` on card rating/advance and screen blur/unmount.
+  - **Mountain (`app/mountain/[group].tsx`):** Shows `<SpeakButton />` next to each word in group rows; tapping speaks without expanding/collapsing the row. Calls `stopSpeaking()` on unmount.
+  - **Library Detail (`app/word/[id].tsx`):** Shows `<SpeakButton />` next to `word`. Calls `stopSpeaking()` on unmount and when opening/closing the edit modal.
+- **Verification:** `npx tsc --noEmit && npm test`
+
+### T38 — Add Pronunciation Controls & Preview Voice to Settings Tab
+- **Status:** `[ ] TODO`
+- **Files:** `app/(tabs)/settings.tsx`
+- **Acceptance Criteria:**
+  - Compact **Pronunciation** card in Settings with Accent chips (`US (en-US)` / `UK (en-GB)`), Speech Speed chips (`0.75x` / `0.9x` / `1.0x`), and a small **Preview Voice** button that speaks a neutral sample word using the selected accent & speed.
+  - Changes persist immediately via `updateSetting` and stop audio on screen unmount.
+- **Verification:** `npx tsc --noEmit && npm test`
+
+### T39 — Phase 10 Final Verification, Stealth Audit & Metro Bundle Check
+- **Status:** `[ ] TODO`
+- **Files:** `docs/task-tracker.md` (final status update)
+- **Acceptance Criteria:**
+  - `make test` (`npx tsc --noEmit` + all Jest suites) passes with 0 errors.
+  - `npx expo-doctor@latest` passes cleanly (all checks).
+  - Stealth branding grep across `app/`, `src/`, `app.json`, `package.json` returns zero matches.
+  - Android Metro bundle export (`npx expo export --platform android`) compiles cleanly with `expo-speech`.
+- **Verification:** `make test && npx expo-doctor@latest && ! grep -rnEi '\b(bcs|exam|pyq|barrons|uttoron)\b' app/ src/ app.json package.json`
+
+---
+
 ## Session Handoff Log
 
 | Date (Local) | Completed Tasks | Notes / Next Task |
@@ -410,3 +469,4 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | 2027-01-01 | **T29–T30** | Stealth audit passed, `expo-doctor` 20/20, `make test` 8/8 suites (27/27 tests), Android Hermes bundle export clean, `make release` ready. **All 30/30 tasks complete.** |
 | 2027-01-01 | **Phase 9 Planning** | Added Pre-Bundled Core Lexicon Auto-Seeding (`T31`–`T33`) to requirements, architecture notes, and task tracker. Ready to implement on confirmation. |
 | 2027-01-01 | **T31–T33** | Bundled `assets/data/core_lexicon.json`, wired atomic `seedCoreLexiconIfNeeded` into `initDatabase`, guarded `restoreAllTables`, and verified `tests/seeder.test.ts` (9/9 suites, 30/30 tests, `expo-doctor` 20/20, stealth audit & Android bundle export clean). **All 33/33 tasks complete.** |
+| 2027-01-01 | **Phase 10 Planning** | Added Offline Tap-to-Pronounce Audio (`expo-speech`, `T34`–`T39`) to requirements, architecture notes, and task tracker. Waiting for user command to begin implementation. |
