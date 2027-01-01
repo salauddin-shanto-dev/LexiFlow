@@ -26,7 +26,8 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | **Phase 6** | Library Tab + Word Detail + Quick Add Modal | 3 (`T23`–`T25`) | 3 / 3 | `[x] DONE` |
 | **Phase 7** | Settings, Smart JSON Importer & 4-Table Backup/Restore | 3 (`T26`–`T28`) | 3 / 3 | `[x] DONE` |
 | **Phase 8** | Final Verification & Stealth Audit | 2 (`T29`–`T30`) | 2 / 2 | `[x] DONE` |
-| **Total** | **LexiFlow V1 Complete** | **30** | **30 / 30** | **100%** |
+| **Phase 9** | Pre-Bundled Core Lexicon Auto-Seeding (Zero-Setup First Launch) | 3 (`T31`–`T33`) | 0 / 3 | `[ ] TODO` |
+| **Total** | **LexiFlow V1 Complete** | **33** | **30 / 33** | **91%** |
 
 ---
 
@@ -347,6 +348,39 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 
 ---
 
+## Phase 9: Pre-Bundled Core Lexicon Auto-Seeding (Zero-Setup First Launch)
+
+### T31 — Bundle Stealth Core Lexicon Asset & `core_seed_version` Schema Setting
+- **Status:** `[ ] TODO`
+- **Files:** `assets/data/core_lexicon.json`, `src/db/schema.ts`, `src/types/vocab.ts`, `src/db/repositories/settingsRepo.ts`
+- **Acceptance Criteria:**
+  - Copy `dataset/bcs_core_vocab_complete.json` to stealth path `assets/data/core_lexicon.json` (1,249 rows, zero `bcs`/exam references in file path or imports).
+  - Add `CURRENT_CORE_SEED_VERSION = 1` and `['core_seed_version', '0']` to `DEFAULT_SETTINGS_ENTRIES` in `src/db/schema.ts`.
+  - Add `core_seed_version: number` to `SettingsMap` in `src/types/vocab.ts` and parse/persist it in `src/db/repositories/settingsRepo.ts`.
+- **Verification:** `npx tsc --noEmit`
+
+### T32 — Implement Atomic First-Launch Auto-Seeder in `initDatabase` & Restore Guard
+- **Status:** `[ ] TODO`
+- **Files:** `src/db/seeder.ts`, `src/db/adapter.ts`, `src/db/repositories/dataRepo.ts`
+- **Acceptance Criteria:**
+  - `src/db/seeder.ts` exports `seedCoreLexiconIfNeeded(db, seedItems?)`: checks `settings.core_seed_version < CURRENT_CORE_SEED_VERSION`; when needed, runs non-destructive `analyzeImportBatch` + transactional insert/merge of `assets/data/core_lexicon.json` and updates `core_seed_version = '1'` atomically inside a single write transaction.
+  - `initDatabase(db)` invokes `seedCoreLexiconIfNeeded` via `createExpoDbAdapter(db)` so the 1,249-word lexicon is pre-populated before screens mount on first launch, and skips in O(1) on subsequent launches.
+  - `restoreAllTables` preserves `core_seed_version` from the backup and defaults it to `CURRENT_CORE_SEED_VERSION` when restoring older backups that omit the key, preventing unwanted re-seeding after restore.
+- **Verification:** `npx tsc --noEmit`
+
+### T33 — Unit/SQL Tests for Auto-Seeding, Idempotency, Backup Compatibility & Stealth Audit
+- **Status:** `[ ] TODO`
+- **Files:** `tests/seeder.test.ts`
+- **Acceptance Criteria:**
+  - Verifies fresh DB auto-seeds all 1,249 entries in `serial_num` order (`1..1249`) and sets `core_seed_version = 1`.
+  - Verifies second call skips in O(1) and does NOT resurrect a word deleted by the user.
+  - Verifies upgrading an existing DB with pre-reviewed words merges non-destructively without touching SM-2 or Mountain state.
+  - Verifies re-importing `dataset/bcs_core_vocab_complete.json` after auto-seed reports `0 New / 0 Merged / 1249 Skipped`.
+  - Full `make test`, `npx expo-doctor@latest`, stealth grep audit, and Android Metro bundle export pass cleanly.
+- **Verification:** `make test && npx expo-doctor@latest && ! grep -rnEi '\b(bcs|exam|pyq|barrons|uttoron)\b' app/ src/ app.json package.json`
+
+---
+
 ## Session Handoff Log
 
 | Date (Local) | Completed Tasks | Notes / Next Task |
@@ -374,3 +408,4 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | 2027-01-01 | **T23–T25** | Virtualized Library tab, Word Detail & Inline Edit screen, and Quick Add Modal with duplicate Jump/Merge detection complete; Phase 6 verified (`make test`). Next: **T26**. |
 | 2027-01-01 | **T26–T28** | Settings preferences, Smart JSON Importer (`File`/`Paths` + `ImportPreviewModal`), and 1-click 4-table Backup/Restore complete; Phase 7 verified (`make test`). Next: **T29**. |
 | 2027-01-01 | **T29–T30** | Stealth audit passed, `expo-doctor` 20/20, `make test` 8/8 suites (27/27 tests), Android Hermes bundle export clean, `make release` ready. **All 30/30 tasks complete.** |
+| 2027-01-01 | **Phase 9 Planning** | Added Pre-Bundled Core Lexicon Auto-Seeding (`T31`–`T33`) to requirements, architecture notes, and task tracker. Ready to implement on confirmation. |

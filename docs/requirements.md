@@ -45,6 +45,7 @@
 2. `source` and `year` may contain comma-separated values. All filters MUST tokenize and match exact comma-delimited tokens (never strict `=` and never naive substring `LIKE` that confuses `"4th"` with `"44th"`).
 3. `antonyms` (or `synonyms`/`examples`) may be `[]`. Hide empty sections cleanly on cards/detail views, and skip Antonym MCQ generation for rows with empty `antonyms`.
 4. `word` may contain spaces or hyphens (`"Maiden speech"`, `"Cul-de-sac"`). Deduplication uses `word_normalized = word.trim().toLowerCase().replace(/\s+/g, ' ')`.
+5. **Pre-Bundled First-Launch Seeding (Zero-Setup UX):** The 1,249-word core dataset from `dataset/bcs_core_vocab_complete.json` MUST be pre-bundled into the app under a stealth asset path (`assets/data/core_lexicon.json`) and automatically migrated into SQLite on first launch (gated by `settings.core_seed_version`). Users immediately have all 1,249 words ready in Study, Quiz, and Library with zero manual import, while Settings → Smart JSON Importer remains available for future or custom JSON collections.
 
 
 
@@ -63,6 +64,7 @@
 * `theme`: `"system"`
 * `one_word_front_mode`: `"meaning"`
 * `schema_version`: `"1"`
+* `core_seed_version`: `"0"` (bumped to `"1"` atomically once the pre-bundled core lexicon is seeded)
 
 
 
@@ -162,6 +164,6 @@
 
 1. `npx tsc --noEmit` passes with zero errors.
 2. All Jest unit tests pass (SM-2 scheduling, Mountain group rollover & Smart Rotation, comma-token SQL filtering, dry-run & merge importer, backup/restore round-trip).
-3. Importing `bcs_core_vocab_complete.json` (1,249 words) completes cleanly, preserves `serial` order, and re-importing the same file reports 0 New and never alters SM-2/Mountain state.
+3. On a fresh install, the pre-bundled 1,249-word core collection auto-seeds cleanly in `serial_num` order (`1..1249`) without manual import; subsequent launches skip seeding in O(1), and re-importing `bcs_core_vocab_complete.json` via Settings reports 0 New and never alters SM-2/Mountain state.
 4. Zero exam/BCS/test strings appear anywhere in app UI, `app.json`, or icons.
 5. `make dev` launches Expo Go cleanly and `make release` is wired to output an `.apk` into `releases/`.
