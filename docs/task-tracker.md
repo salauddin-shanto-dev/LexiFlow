@@ -20,13 +20,13 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | **Phase 0** | Scaffold, Expo SDK 58 Config, `eas.json` & `Makefile` | 4 (`T01`–`T04`) | 4 / 4 | `[x] DONE` |
 | **Phase 1** | SQLite WAL DB, DDL, Domain Logic, Repos & Unit Tests | 9 (`T05`–`T13`) | 9 / 9 | `[x] DONE` |
 | **Phase 2** | Theme, Stealth UI Primitives & Bangla Typography | 3 (`T14`–`T16`) | 3 / 3 | `[x] DONE` |
-| **Phase 3** | Study Tab + SM-2 + Mountain Auto-Assignment | 2 (`T17`–`T18`) | 0 / 2 | `[ ] TODO` |
+| **Phase 3** | Study Tab + SM-2 + Mountain Auto-Assignment | 2 (`T17`–`T18`) | 2 / 2 | `[x] DONE` |
 | **Phase 4** | Mountain Tab + Smart Rotation + SM-2 Sync | 2 (`T19`–`T20`) | 0 / 2 | `[ ] TODO` |
 | **Phase 5** | Quiz Tab (4-Option MCQ) | 2 (`T21`–`T22`) | 0 / 2 | `[ ] TODO` |
 | **Phase 6** | Library Tab + Word Detail + Quick Add Modal | 3 (`T23`–`T25`) | 0 / 3 | `[ ] TODO` |
 | **Phase 7** | Settings, Smart JSON Importer & 4-Table Backup/Restore | 3 (`T26`–`T28`) | 0 / 3 | `[ ] TODO` |
 | **Phase 8** | Final Verification & Stealth Audit | 2 (`T29`–`T30`) | 0 / 2 | `[ ] TODO` |
-| **Total** | **LexiFlow V1 Complete** | **30** | **16 / 30** | **53%** |
+| **Total** | **LexiFlow V1 Complete** | **30** | **18 / 30** | **60%** |
 
 ---
 
@@ -199,7 +199,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 3: Study Tab + SM-2 + Mountain Auto-Assignment
 
 ### T17 — Study Tab Flashcard UI & `One-Word` Front Toggle
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/index.tsx`, `src/components/Flashcard.tsx`
 - **Acceptance Criteria:**
   - Loads Study queue via `vocabRepo.getStudyQueue`.
@@ -208,7 +208,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T18 — SM-2 Rating Bar, Same-Session `Again` Re-Queue & Completion State
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/index.tsx`
 - **Acceptance Criteria:**
   - Displays 4 rating buttons (`Again`, `Hard`, `Good`, `Easy`) with interval preview hints and `expo-haptics` feedback.
@@ -368,3 +368,4 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | 2027-01-01 | **T14** | Light/Dark/System design tokens and persisted `ThemeProvider` implemented. Next: **T15**. |
 | 2027-01-01 | **T15** | Stealth UI primitives (`BanglaText`, `Card`, `Chip`, `Button`, `EmptyState`, `TagInput`) implemented. Next: **T16**. |
 | 2027-01-01 | **T16** | Root layout & 5-tab Expo Router shell wired; Phase 2 complete (`make test` clean). Next: **T17**. |
+| 2027-01-01 | **T17–T18** | Study tab Flashcard (`One-Word` front toggle, `<BanglaText>`, empty-array hiding), SM-2 rating bar, same-session `Again` re-queue, and completion state complete; Phase 3 verified (`make test`). Next: **T19**. |
