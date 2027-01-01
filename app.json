@@ -28,6 +28,17 @@
           "backgroundColor": "#141413"
         }
       ]
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "46d5d1b0-047e-4b12-bd1f-d513b98e2b8a"
+      }
+    },
+    "owner": "ssalauddin"
   }
 }
