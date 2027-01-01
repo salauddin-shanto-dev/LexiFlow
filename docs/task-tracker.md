@@ -19,14 +19,14 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | :--- | :--- | :---: | :---: | :--- |
 | **Phase 0** | Scaffold, Expo SDK 58 Config, `eas.json` & `Makefile` | 4 (`T01`–`T04`) | 4 / 4 | `[x] DONE` |
 | **Phase 1** | SQLite WAL DB, DDL, Domain Logic, Repos & Unit Tests | 9 (`T05`–`T13`) | 9 / 9 | `[x] DONE` |
-| **Phase 2** | Theme, Stealth UI Primitives & Bangla Typography | 3 (`T14`–`T16`) | 0 / 3 | `[ ] TODO` |
+| **Phase 2** | Theme, Stealth UI Primitives & Bangla Typography | 3 (`T14`–`T16`) | 3 / 3 | `[x] DONE` |
 | **Phase 3** | Study Tab + SM-2 + Mountain Auto-Assignment | 2 (`T17`–`T18`) | 0 / 2 | `[ ] TODO` |
 | **Phase 4** | Mountain Tab + Smart Rotation + SM-2 Sync | 2 (`T19`–`T20`) | 0 / 2 | `[ ] TODO` |
 | **Phase 5** | Quiz Tab (4-Option MCQ) | 2 (`T21`–`T22`) | 0 / 2 | `[ ] TODO` |
 | **Phase 6** | Library Tab + Word Detail + Quick Add Modal | 3 (`T23`–`T25`) | 0 / 3 | `[ ] TODO` |
 | **Phase 7** | Settings, Smart JSON Importer & 4-Table Backup/Restore | 3 (`T26`–`T28`) | 0 / 3 | `[ ] TODO` |
 | **Phase 8** | Final Verification & Stealth Audit | 2 (`T29`–`T30`) | 0 / 2 | `[ ] TODO` |
-| **Total** | **LexiFlow V1 Complete** | **30** | **13 / 30** | **43%** |
+| **Total** | **LexiFlow V1 Complete** | **30** | **16 / 30** | **53%** |
 
 ---
 
@@ -167,7 +167,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 2: Theme, Stealth UI Primitives & Bangla Typography
 
 ### T14 — Centralized Light/Dark/System Design Tokens & `ThemeProvider`
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/theme/tokens.ts`, `src/theme/ThemeProvider.tsx`
 - **Acceptance Criteria:**
   - Minimalist Notion/Linear-style Light & Dark palettes (neutral backgrounds, crisp hairline borders, subtle muted surfaces, accessible semantic accents for Again/Hard/Good/Easy & Knew/Forgot).
@@ -176,7 +176,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T15 — Reusable Stealth UI Primitives & `<BanglaText>`
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/components/BanglaText.tsx`, `src/components/Card.tsx`, `src/components/Chip.tsx`, `src/components/Button.tsx`, `src/components/EmptyState.tsx`, `src/components/TagInput.tsx`
 - **Acceptance Criteria:**
   - `<BanglaText>` enforces `lineHeight: Math.ceil(fontSize * 1.65)` (≥ 1.6x) and `includeFontPadding: true` with no fixed-height clipping.
@@ -186,7 +186,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T16 — Root Layout & 5-Tab Expo Router Navigation Shell
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/_layout.tsx`, `app/(tabs)/_layout.tsx`, placeholder screens for `index.tsx`, `mountain.tsx`, `quiz.tsx`, `library.tsx`, `settings.tsx`
 - **Acceptance Criteria:**
   - Root `app/_layout.tsx` composes `SafeAreaProvider` → `DatabaseProvider` → `ThemeProvider` → `Stack` (including `mountain/[group]` and `word/[id]` routes).
@@ -365,3 +365,6 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | 2027-01-01 | **T11** | Quiz MCQ generator & `quizRepo` implemented and verified (empty-antonym skip & zero distractor overlap). Next: **T12**. |
 | 2027-01-01 | **T12** | Smart JSON Importer verified on real 1,249-row dataset with idempotent re-import & non-destructive merge. Next: **T13**. |
 | 2027-01-01 | **T13** | 4-table backup/restore validator & transactional round-trip verified; Phase 1 complete (8 suites, 27/27 tests, `make test` clean). Next: **T14**. |
+| 2027-01-01 | **T14** | Light/Dark/System design tokens and persisted `ThemeProvider` implemented. Next: **T15**. |
+| 2027-01-01 | **T15** | Stealth UI primitives (`BanglaText`, `Card`, `Chip`, `Button`, `EmptyState`, `TagInput`) implemented. Next: **T16**. |
+| 2027-01-01 | **T16** | Root layout & 5-tab Expo Router shell wired; Phase 2 complete (`make test` clean). Next: **T17**. |
