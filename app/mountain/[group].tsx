@@ -16,6 +16,7 @@ import { Button } from '../../src/components/Button';
 import { Card } from '../../src/components/Card';
 import { Chip } from '../../src/components/Chip';
 import { EmptyState } from '../../src/components/EmptyState';
+import { SpeakButton } from '../../src/components/SpeakButton';
 import { useDb } from '../../src/db/context';
 import {
   finishMountainSession,
@@ -24,8 +25,9 @@ import {
 } from '../../src/db/repositories/mountainRepo';
 import { getSettings } from '../../src/db/repositories/settingsRepo';
 import { getLocalDateString } from '../../src/domain/mountain';
+import { DEFAULT_TTS_LANGUAGE, DEFAULT_TTS_RATE, stopSpeaking } from '../../src/domain/speech';
 import { useTheme } from '../../src/theme/ThemeProvider';
-import type { MountainOutcome, VocabEntry } from '../../src/types/vocab';
+import type { MountainOutcome, TtsLanguage, VocabEntry } from '../../src/types/vocab';
 
 export default function MountainGroupScreen() {
   const { group } = useLocalSearchParams<{ group: string }>();
@@ -39,6 +41,8 @@ export default function MountainGroupScreen() {
   const [loading, setLoading] = useState(true);
   const [words, setWords] = useState<VocabEntry[]>([]);
   const [syncSm2, setSyncSm2] = useState(true);
+  const [ttsLanguage, setTtsLanguage] = useState<TtsLanguage>(DEFAULT_TTS_LANGUAGE);
+  const [ttsRate, setTtsRate] = useState<number>(DEFAULT_TTS_RATE);
   const [expandedIds, setExpandedIds] = useState<Record<number, boolean>>({});
   const [outcomes, setOutcomes] = useState<Record<number, MountainOutcome>>({});
   const [forgotOnly, setForgotOnly] = useState(false);
@@ -56,6 +60,8 @@ export default function MountainGroupScreen() {
         getMountainGroupWords(db, groupNum),
       ]);
       setSyncSm2(settings.mountain_sync_sm2);
+      setTtsLanguage(settings.tts_language);
+      setTtsRate(settings.tts_rate);
       setWords(rows);
     } finally {
       setLoading(false);
@@ -64,6 +70,9 @@ export default function MountainGroupScreen() {
 
   useEffect(() => {
     void load();
+    return () => {
+      stopSpeaking();
+    };
   }, [load]);
 
   const toggleExpand = (id: number) => {
@@ -98,6 +107,7 @@ export default function MountainGroupScreen() {
 
   const handleFinish = async () => {
     if (finishing || !Number.isInteger(groupNum) || groupNum < 1) return;
+    stopSpeaking();
     setFinishing(true);
     try {
       await finishMountainSession(
@@ -183,11 +193,19 @@ export default function MountainGroupScreen() {
                         </Text>
                       ) : null}
                     </View>
-                    <Ionicons
-                      name={expanded ? 'chevron-up' : 'chevron-down'}
-                      size={18}
-                      color={c.textMuted}
-                    />
+                    <View style={styles.rowHeaderRight}>
+                      <SpeakButton
+                        text={item.word}
+                        language={ttsLanguage}
+                        rate={ttsRate}
+                        size={18}
+                      />
+                      <Ionicons
+                        name={expanded ? 'chevron-up' : 'chevron-down'}
+                        size={18}
+                        color={c.textMuted}
+                      />
+                    </View>
                   </Pressable>
 
                   {expanded ? (
@@ -314,6 +332,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  rowHeaderRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
   },
   expandedBox: {
     marginTop: 12,

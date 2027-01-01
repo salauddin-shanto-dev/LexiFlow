@@ -9,8 +9,9 @@ import { useDb } from '../../src/db/context';
 import { getSettings, updateSetting } from '../../src/db/repositories/settingsRepo';
 import { getStudyQueue, recordSm2Review } from '../../src/db/repositories/vocabRepo';
 import { formatIntervalPreview } from '../../src/domain/sm2';
+import { DEFAULT_TTS_LANGUAGE, DEFAULT_TTS_RATE, stopSpeaking } from '../../src/domain/speech';
 import { useTheme } from '../../src/theme/ThemeProvider';
-import type { OneWordFrontMode, Sm2Rating, VocabEntry } from '../../src/types/vocab';
+import type { OneWordFrontMode, Sm2Rating, TtsLanguage, VocabEntry } from '../../src/types/vocab';
 
 export default function StudyScreen() {
   const db = useDb();
@@ -27,6 +28,8 @@ export default function StudyScreen() {
   const [revealed, setRevealed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [oneWordMode, setOneWordMode] = useState<OneWordFrontMode>('meaning');
+  const [ttsLanguage, setTtsLanguage] = useState<TtsLanguage>(DEFAULT_TTS_LANGUAGE);
+  const [ttsRate, setTtsRate] = useState<number>(DEFAULT_TTS_RATE);
 
   const loadSession = useCallback(async () => {
     setLoading(true);
@@ -37,6 +40,8 @@ export default function StudyScreen() {
         db.getFirstAsync<{ cnt: number }>('SELECT COUNT(*) AS cnt FROM vocab'),
       ]);
       setOneWordMode(settings.one_word_front_mode);
+      setTtsLanguage(settings.tts_language);
+      setTtsRate(settings.tts_rate);
       setQueue(study.queue);
       setDueCount(study.dueCount);
       setNewCount(study.newCount);
@@ -51,6 +56,9 @@ export default function StudyScreen() {
   useFocusEffect(
     useCallback(() => {
       void loadSession();
+      return () => {
+        stopSpeaking();
+      };
     }, [loadSession]),
   );
 
@@ -64,6 +72,7 @@ export default function StudyScreen() {
 
   const handleRate = async (rating: Sm2Rating) => {
     if (!currentCard || submitting) return;
+    stopSpeaking();
     setSubmitting(true);
     try {
       void Haptics.impactAsync(
@@ -161,6 +170,8 @@ export default function StudyScreen() {
           entry={currentCard}
           revealed={revealed}
           oneWordFrontMode={oneWordMode}
+          ttsLanguage={ttsLanguage}
+          ttsRate={ttsRate}
           onReveal={() => {
             void Haptics.selectionAsync();
             setRevealed(true);

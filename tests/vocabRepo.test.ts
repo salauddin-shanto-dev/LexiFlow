@@ -24,16 +24,28 @@ describe('settingsRepo & vocabRepo SQL integration', () => {
         one_word_front_mode: 'meaning',
         schema_version: 1,
         core_seed_version: 0,
+        tts_language: 'en-US',
+        tts_rate: 0.9,
       });
 
       await updateSetting(db, 'daily_new_limit', 20);
       await updateSetting(db, 'mountain_sync_sm2', false);
       await updateSetting(db, 'theme', 'dark');
+      await updateSetting(db, 'tts_language', 'en-GB');
+      await updateSetting(db, 'tts_rate', 0.75);
 
       const updated = await getSettings(db);
       expect(updated.daily_new_limit).toBe(20);
       expect(updated.mountain_sync_sm2).toBe(false);
       expect(updated.theme).toBe('dark');
+      expect(updated.tts_language).toBe('en-GB');
+      expect(updated.tts_rate).toBe(0.75);
+
+      // Existing-DB compatibility: deleting TTS keys falls back safely to defaults
+      await db.runAsync("DELETE FROM settings WHERE key IN ('tts_language', 'tts_rate')");
+      const fallback = await getSettings(db);
+      expect(fallback.tts_language).toBe('en-US');
+      expect(fallback.tts_rate).toBe(0.9);
     } finally {
       close();
     }

@@ -1,7 +1,7 @@
 import { exportAllTables, restoreAllTables } from '../src/db/repositories/dataRepo';
 import { finishMountainSession, recordMountainReview } from '../src/db/repositories/mountainRepo';
 import { recordQuizReview } from '../src/db/repositories/quizRepo';
-import { updateSetting } from '../src/db/repositories/settingsRepo';
+import { getSettings, updateSetting } from '../src/db/repositories/settingsRepo';
 import { createWord, recordSm2Review } from '../src/db/repositories/vocabRepo';
 import {
   formatBackupFilename,
@@ -122,6 +122,27 @@ describe('4-table Backup & Restore round-trip', () => {
       );
     } finally {
       close();
+    }
+  });
+
+  test('restoring an older backup without tts_language/tts_rate succeeds and backfills defaults', async () => {
+    const src = createTestDb();
+    const dst = createTestDb();
+    try {
+      const t0 = new Date('2027-01-01T09:00:00.000Z');
+      await createWord(src.db, { word: 'Legacy', meaning_en: 'old', meaning_bn: 'পুরনো' }, t0);
+      const exported = await exportAllTables(src.db, t0);
+      exported.tables.settings = exported.tables.settings.filter(
+        (s) => s.key !== 'tts_language' && s.key !== 'tts_rate',
+      );
+
+      await restoreAllTables(dst.db, exported);
+      const restoredSettings = await getSettings(dst.db);
+      expect(restoredSettings.tts_language).toBe('en-US');
+      expect(restoredSettings.tts_rate).toBe(0.9);
+    } finally {
+      src.close();
+      dst.close();
     }
   });
 });

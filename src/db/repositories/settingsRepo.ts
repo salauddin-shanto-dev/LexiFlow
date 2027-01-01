@@ -6,6 +6,7 @@ import type {
   SettingRow,
   SettingsMap,
   ThemeMode,
+  TtsLanguage,
 } from '../../types/vocab';
 
 const DEFAULT_SETTINGS: SettingsMap = {
@@ -16,6 +17,8 @@ const DEFAULT_SETTINGS: SettingsMap = {
   one_word_front_mode: 'meaning',
   schema_version: CURRENT_SCHEMA_VERSION,
   core_seed_version: 0,
+  tts_language: 'en-US',
+  tts_rate: 0.9,
 };
 
 function parsePositiveInt(raw: string | undefined, fallback: number): number {
@@ -46,6 +49,18 @@ function parseFrontMode(raw: string | undefined): OneWordFrontMode {
   return DEFAULT_SETTINGS.one_word_front_mode;
 }
 
+function parseTtsLanguage(raw: string | undefined): TtsLanguage {
+  if (raw === 'en-US' || raw === 'en-GB') return raw;
+  return DEFAULT_SETTINGS.tts_language;
+}
+
+function parseTtsRate(raw: string | undefined): number {
+  if (raw === undefined) return DEFAULT_SETTINGS.tts_rate;
+  const n = Number.parseFloat(raw);
+  if (!Number.isFinite(n)) return DEFAULT_SETTINGS.tts_rate;
+  return Math.round(Math.min(1.5, Math.max(0.5, n)) * 100) / 100;
+}
+
 export async function getSettings(db: DbAdapter): Promise<SettingsMap> {
   const rows = await db.getAllAsync<SettingRow>('SELECT key, value FROM settings');
   const map = new Map<string, string>();
@@ -66,6 +81,8 @@ export async function getSettings(db: DbAdapter): Promise<SettingsMap> {
       map.get('core_seed_version'),
       DEFAULT_SETTINGS.core_seed_version,
     ),
+    tts_language: parseTtsLanguage(map.get('tts_language')),
+    tts_rate: parseTtsRate(map.get('tts_rate')),
   };
 }
 
@@ -79,6 +96,9 @@ export async function updateSetting<K extends SettingKey>(
     serialized = String(Math.max(1, Math.floor(Number(value))));
   } else if (key === 'core_seed_version') {
     serialized = String(Math.max(0, Math.floor(Number(value))));
+  } else if (key === 'tts_rate') {
+    const clamped = Math.round(Math.min(1.5, Math.max(0.5, Number(value))) * 100) / 100;
+    serialized = String(Number.isFinite(clamped) ? clamped : DEFAULT_SETTINGS.tts_rate);
   } else if (key === 'mountain_sync_sm2') {
     serialized = value ? 'true' : 'false';
   } else {

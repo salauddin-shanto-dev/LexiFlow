@@ -29,18 +29,31 @@ import {
 import { getSettings, updateSetting } from '../../src/db/repositories/settingsRepo';
 import { formatBackupFilename, parseBackupJsonText } from '../../src/domain/backup';
 import { parseImportJsonText } from '../../src/domain/importer';
+import { speakWord, stopSpeaking } from '../../src/domain/speech';
 import { useTheme } from '../../src/theme/ThemeProvider';
 import type {
   ImportDryRunResult,
   OneWordFrontMode,
   SettingsMap,
   ThemeMode,
+  TtsLanguage,
 } from '../../src/types/vocab';
 
 const THEME_OPTIONS: ReadonlyArray<{ id: ThemeMode; label: string }> = [
   { id: 'system', label: 'System' },
   { id: 'light', label: 'Light' },
   { id: 'dark', label: 'Dark' },
+];
+
+const ACCENT_OPTIONS: ReadonlyArray<{ id: TtsLanguage; label: string }> = [
+  { id: 'en-US', label: 'US (en-US)' },
+  { id: 'en-GB', label: 'UK (en-GB)' },
+];
+
+const SPEED_OPTIONS: ReadonlyArray<{ value: number; label: string }> = [
+  { value: 0.75, label: '0.75x' },
+  { value: 0.9, label: '0.9x' },
+  { value: 1.0, label: '1.0x' },
 ];
 
 export default function SettingsScreen() {
@@ -57,6 +70,8 @@ export default function SettingsScreen() {
     one_word_front_mode: 'meaning',
     schema_version: 1,
     core_seed_version: 1,
+    tts_language: 'en-US',
+    tts_rate: 0.9,
   });
   const [vocabCount, setVocabCount] = useState(0);
 
@@ -83,6 +98,9 @@ export default function SettingsScreen() {
   useFocusEffect(
     useCallback(() => {
       void load();
+      return () => {
+        stopSpeaking();
+      };
     }, [load]),
   );
 
@@ -106,6 +124,16 @@ export default function SettingsScreen() {
   const setFrontMode = async (mode: OneWordFrontMode) => {
     setSettings((prev) => ({ ...prev, one_word_front_mode: mode }));
     await updateSetting(db, 'one_word_front_mode', mode);
+  };
+
+  const setTtsLanguage = async (lang: TtsLanguage) => {
+    setSettings((prev) => ({ ...prev, tts_language: lang }));
+    await updateSetting(db, 'tts_language', lang);
+  };
+
+  const setTtsRate = async (rate: number) => {
+    setSettings((prev) => ({ ...prev, tts_rate: rate }));
+    await updateSetting(db, 'tts_rate', rate);
   };
 
   const handlePickImportFile = async () => {
@@ -317,6 +345,54 @@ export default function SettingsScreen() {
             />
           </View>
         </View>
+      </Card>
+
+      <Text style={[theme.typography.label, { color: c.textMuted, marginBottom: 8 }]}>
+        PRONUNCIATION
+      </Text>
+      <Card style={styles.card}>
+        <Text style={[theme.typography.bodyMedium, { color: c.text, marginBottom: 8 }]}>
+          Accent
+        </Text>
+        <View style={styles.chipRow}>
+          {ACCENT_OPTIONS.map((opt) => (
+            <Chip
+              key={opt.id}
+              label={opt.label}
+              selected={settings.tts_language === opt.id}
+              onPress={() => void setTtsLanguage(opt.id)}
+            />
+          ))}
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: c.border }]} />
+
+        <Text style={[theme.typography.bodyMedium, { color: c.text, marginBottom: 8 }]}>
+          Speech speed
+        </Text>
+        <View style={styles.chipRow}>
+          {SPEED_OPTIONS.map((opt) => (
+            <Chip
+              key={opt.label}
+              label={opt.label}
+              selected={Math.abs(settings.tts_rate - opt.value) < 0.01}
+              onPress={() => void setTtsRate(opt.value)}
+            />
+          ))}
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: c.border }]} />
+
+        <Button
+          label="Preview Voice"
+          variant="secondary"
+          onPress={() =>
+            speakWord('Capricious', {
+              language: settings.tts_language,
+              rate: settings.tts_rate,
+            })
+          }
+        />
       </Card>
 
       <Text style={[theme.typography.label, { color: c.textMuted, marginBottom: 8 }]}>

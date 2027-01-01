@@ -2,15 +2,18 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { parseTokens } from '../domain/normalize';
 import { useTheme } from '../theme/ThemeProvider';
-import type { OneWordFrontMode, VocabEntry } from '../types/vocab';
+import type { OneWordFrontMode, TtsLanguage, VocabEntry } from '../types/vocab';
 import { BanglaText } from './BanglaText';
 import { Card } from './Card';
 import { Chip } from './Chip';
+import { SpeakButton } from './SpeakButton';
 
 export interface FlashcardProps {
   entry: VocabEntry;
   revealed: boolean;
   oneWordFrontMode: OneWordFrontMode;
+  ttsLanguage?: TtsLanguage;
+  ttsRate?: number;
   onReveal: () => void;
 }
 
@@ -18,6 +21,8 @@ export function Flashcard({
   entry,
   revealed,
   oneWordFrontMode,
+  ttsLanguage,
+  ttsRate,
   onReveal,
 }: FlashcardProps) {
   const { theme } = useTheme();
@@ -59,9 +64,12 @@ export function Flashcard({
               </Text>
             </>
           ) : (
-            <Text style={[theme.typography.wordDisplay, { color: c.text }]}>
-              {entry.word}
-            </Text>
+            <View style={styles.wordRow}>
+              <Text style={[theme.typography.wordDisplay, { color: c.text, flex: 1 }]}>
+                {entry.word}
+              </Text>
+              <SpeakButton text={entry.word} language={ttsLanguage} rate={ttsRate} />
+            </View>
           )}
 
           {!revealed ? (
@@ -78,9 +86,12 @@ export function Flashcard({
                 <Text style={[theme.typography.label, { color: c.textMuted, marginBottom: 4 }]}>
                   WORD
                 </Text>
-                <Text style={[theme.typography.wordDisplay, { color: c.text }]}>
-                  {entry.word}
-                </Text>
+                <View style={styles.wordRow}>
+                  <Text style={[theme.typography.wordDisplay, { color: c.text, flex: 1 }]}>
+                    {entry.word}
+                  </Text>
+                  <SpeakButton text={entry.word} language={ttsLanguage} rate={ttsRate} />
+                </View>
               </View>
             ) : entry.meaning_en ? (
               <View style={styles.section}>
@@ -184,6 +195,12 @@ const styles = StyleSheet.create({
   },
   frontBlock: {
     paddingVertical: 16,
+  },
+  wordRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
   },
   backBlock: {
     marginTop: 12,

@@ -10,6 +10,8 @@ export type ThemeMode = 'light' | 'dark' | 'system';
 
 export type OneWordFrontMode = 'meaning' | 'word';
 
+export type TtsLanguage = 'en-US' | 'en-GB';
+
 export type QuizMode = 'meaning' | 'synonym' | 'antonym' | 'mixed';
 
 export interface VocabInput {
@@ -115,6 +117,8 @@ export interface SettingsMap {
   one_word_front_mode: OneWordFrontMode;
   schema_version: number;
   core_seed_version: number;
+  tts_language: TtsLanguage;
+  tts_rate: number;
 }
 
 export type SettingKey = keyof SettingsMap;

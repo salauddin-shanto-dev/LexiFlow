@@ -9,6 +9,8 @@ export const DEFAULT_SETTINGS_ENTRIES: ReadonlyArray<readonly [string, string]> 
   ['one_word_front_mode', 'meaning'],
   ['schema_version', String(CURRENT_SCHEMA_VERSION)],
   ['core_seed_version', '0'],
+  ['tts_language', 'en-US'],
+  ['tts_rate', '0.9'],
 ];
 
 export const PRAGMA_INIT_SQL = `

@@ -17,12 +17,15 @@ import { Button } from '../../src/components/Button';
 import { Card } from '../../src/components/Card';
 import { Chip } from '../../src/components/Chip';
 import { EmptyState } from '../../src/components/EmptyState';
+import { SpeakButton } from '../../src/components/SpeakButton';
 import { WordFormModal } from '../../src/components/WordFormModal';
 import { useDb } from '../../src/db/context';
+import { getSettings } from '../../src/db/repositories/settingsRepo';
 import { deleteWord, getWordById, toggleLeech } from '../../src/db/repositories/vocabRepo';
 import { parseTokens } from '../../src/domain/normalize';
+import { DEFAULT_TTS_LANGUAGE, DEFAULT_TTS_RATE, stopSpeaking } from '../../src/domain/speech';
 import { useTheme } from '../../src/theme/ThemeProvider';
-import type { VocabEntry } from '../../src/types/vocab';
+import type { TtsLanguage, VocabEntry } from '../../src/types/vocab';
 
 export default function WordDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -36,6 +39,8 @@ export default function WordDetailScreen() {
   const [loading, setLoading] = useState(true);
   const [entry, setEntry] = useState<VocabEntry | null>(null);
   const [showEdit, setShowEdit] = useState(false);
+  const [ttsLanguage, setTtsLanguage] = useState<TtsLanguage>(DEFAULT_TTS_LANGUAGE);
+  const [ttsRate, setTtsRate] = useState<number>(DEFAULT_TTS_RATE);
 
   const load = useCallback(async () => {
     if (!Number.isInteger(wordId) || wordId < 1) {
@@ -44,8 +49,13 @@ export default function WordDetailScreen() {
     }
     setLoading(true);
     try {
-      const row = await getWordById(db, wordId);
+      const [row, settings] = await Promise.all([
+        getWordById(db, wordId),
+        getSettings(db),
+      ]);
       setEntry(row);
+      setTtsLanguage(settings.tts_language);
+      setTtsRate(settings.tts_rate);
     } finally {
       setLoading(false);
     }
@@ -53,6 +63,9 @@ export default function WordDetailScreen() {
 
   useEffect(() => {
     void load();
+    return () => {
+      stopSpeaking();
+    };
   }, [load]);
 
   const handleToggleLeech = async () => {
@@ -136,9 +149,12 @@ export default function WordDetailScreen() {
             </View>
           </View>
 
-          <Text style={[theme.typography.wordDisplay, { color: c.text, marginTop: 10 }]}>
-            {entry.word}
-          </Text>
+          <View style={styles.wordHeaderRow}>
+            <Text style={[theme.typography.wordDisplay, { color: c.text, flex: 1 }]}>
+              {entry.word}
+            </Text>
+            <SpeakButton text={entry.word} language={ttsLanguage} rate={ttsRate} />
+          </View>
 
           {entry.meaning_en ? (
             <View style={styles.section}>
@@ -244,7 +260,10 @@ export default function WordDetailScreen() {
       <WordFormModal
         visible={showEdit}
         initialEntry={entry}
-        onClose={() => setShowEdit(false)}
+        onClose={() => {
+          stopSpeaking();
+          setShowEdit(false);
+        }}
         onSaved={(updated) => setEntry(updated)}
       />
     </View>
@@ -283,6 +302,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+  },
+  wordHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+    marginTop: 10,
   },
   pillRow: {
     flexDirection: 'row',
