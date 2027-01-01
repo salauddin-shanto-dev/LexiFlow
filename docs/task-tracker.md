@@ -21,12 +21,12 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | **Phase 1** | SQLite WAL DB, DDL, Domain Logic, Repos & Unit Tests | 9 (`T05`–`T13`) | 9 / 9 | `[x] DONE` |
 | **Phase 2** | Theme, Stealth UI Primitives & Bangla Typography | 3 (`T14`–`T16`) | 3 / 3 | `[x] DONE` |
 | **Phase 3** | Study Tab + SM-2 + Mountain Auto-Assignment | 2 (`T17`–`T18`) | 2 / 2 | `[x] DONE` |
-| **Phase 4** | Mountain Tab + Smart Rotation + SM-2 Sync | 2 (`T19`–`T20`) | 0 / 2 | `[ ] TODO` |
+| **Phase 4** | Mountain Tab + Smart Rotation + SM-2 Sync | 2 (`T19`–`T20`) | 2 / 2 | `[x] DONE` |
 | **Phase 5** | Quiz Tab (4-Option MCQ) | 2 (`T21`–`T22`) | 0 / 2 | `[ ] TODO` |
 | **Phase 6** | Library Tab + Word Detail + Quick Add Modal | 3 (`T23`–`T25`) | 0 / 3 | `[ ] TODO` |
 | **Phase 7** | Settings, Smart JSON Importer & 4-Table Backup/Restore | 3 (`T26`–`T28`) | 0 / 3 | `[ ] TODO` |
 | **Phase 8** | Final Verification & Stealth Audit | 2 (`T29`–`T30`) | 0 / 2 | `[ ] TODO` |
-| **Total** | **LexiFlow V1 Complete** | **30** | **18 / 30** | **60%** |
+| **Total** | **LexiFlow V1 Complete** | **30** | **20 / 30** | **67%** |
 
 ---
 
@@ -222,7 +222,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 4: Mountain Tab + Smart Rotation + SM-2 Sync
 
 ### T19 — Mountain Overview Tab & Smart Rotation Toggle
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/mountain.tsx`
 - **Acceptance Criteria:**
   - Displays header progress badge (`X / Y groups revised today`).
@@ -232,7 +232,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T20 — Mountain Group Active Recall Screen & SM-2 Sync
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/mountain/[group].tsx`
 - **Acceptance Criteria:**
   - Vertical list of words in the selected group with meanings hidden by default; tapping a row expands `meaning_en`, `meaning_bn` (`<BanglaText>`), and `synonyms` chips.
@@ -369,3 +369,4 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | 2027-01-01 | **T15** | Stealth UI primitives (`BanglaText`, `Card`, `Chip`, `Button`, `EmptyState`, `TagInput`) implemented. Next: **T16**. |
 | 2027-01-01 | **T16** | Root layout & 5-tab Expo Router shell wired; Phase 2 complete (`make test` clean). Next: **T17**. |
 | 2027-01-01 | **T17–T18** | Study tab Flashcard (`One-Word` front toggle, `<BanglaText>`, empty-array hiding), SM-2 rating bar, same-session `Again` re-queue, and completion state complete; Phase 3 verified (`make test`). Next: **T19**. |
+| 2027-01-01 | **T19–T20** | Mountain overview (All Groups / Smart Rotation) and active-recall group drill (`Knew it`/`Forgot`, SM-2 sync, Re-drill Forgot, Finish Session) complete; Phase 4 verified (`make test`). Next: **T21**. |
