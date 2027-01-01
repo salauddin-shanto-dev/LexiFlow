@@ -101,6 +101,18 @@ Audit of [bcs_core_vocab_complete.json](file:///home/salauddin-shanto/projects/L
    - App name (`LexiFlow`), `app.json` metadata/slug/package (`com.lexiflow.app`), icons, splash screen, tab labels, empty states, and input placeholders (e.g., `"Tag / Edition (optional)"` instead of exam labels) must contain **zero** exam/BCS/test copy.
    - User-imported dataset fields (`source`, `year`) are rendered neutrally as subtle metadata pills.
 
+8. **Pre-Bundled Core Lexicon Seeding (Zero-Setup First Launch)**
+   - **Stealth Asset Path:** Copy `dataset/bcs_core_vocab_complete.json` (~795 KB raw, ~180 KB compressed in APK) to `assets/data/core_lexicon.json` so neither `src/` nor `app/` contains `bcs` in any import path or identifier. Metro bundles static JSON imports natively with zero extra native dependencies and identical behavior across Expo Go and EAS Android APKs.
+   - **Idempotent Version-Gated Migration (`core_seed_version`):**
+     - Seed `settings.core_seed_version = '0'` in `DEFAULT_SETTINGS_ENTRIES`, and define `CURRENT_CORE_SEED_VERSION = 1`.
+     - Inside `initDatabase(db)` (executed once by `<SQLiteProvider onInit={initDatabase}>` before screens mount), check `core_seed_version`.
+     - When `core_seed_version < CURRENT_CORE_SEED_VERSION`: run `dryRunImport` + `commitImportBatch` (using the exact same non-destructive merge pipeline) against the bundled `core_lexicon.json`, then set `core_seed_version = '1'` atomically inside the same `withTransactionAsync` transaction.
+   - **Invariants Preserved:**
+     - **Fresh install:** All 1,249 words are ready immediately on first open in `serial_num` order (`1..1249`).
+     - **Existing install upgrade:** Non-destructive merge fills only missing words/fields and never alters SM-2 or Mountain state.
+     - **Subsequent launches:** O(1) setting check skips seeding instantly; words the user intentionally deletes stay deleted.
+     - **Backup/Restore:** `restoreAllTables` preserves `core_seed_version` from the backup (and sets it to `CURRENT_CORE_SEED_VERSION` if restoring an older v1 backup that predates the key) so restored databases never unexpectedly re-seed.
+
 ---
 
 ## 3. Confirmed `Makefile` & `eas.json` Specification

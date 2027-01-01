@@ -17,23 +17,24 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 
 | Phase | Scope | Tasks | Done | Status |
 | :--- | :--- | :---: | :---: | :--- |
-| **Phase 0** | Scaffold, Expo SDK 58 Config, `eas.json` & `Makefile` | 4 (`T01`–`T04`) | 0 / 4 | `[ ] TODO` |
-| **Phase 1** | SQLite WAL DB, DDL, Domain Logic, Repos & Unit Tests | 9 (`T05`–`T13`) | 0 / 9 | `[ ] TODO` |
-| **Phase 2** | Theme, Stealth UI Primitives & Bangla Typography | 3 (`T14`–`T16`) | 0 / 3 | `[ ] TODO` |
-| **Phase 3** | Study Tab + SM-2 + Mountain Auto-Assignment | 2 (`T17`–`T18`) | 0 / 2 | `[ ] TODO` |
-| **Phase 4** | Mountain Tab + Smart Rotation + SM-2 Sync | 2 (`T19`–`T20`) | 0 / 2 | `[ ] TODO` |
-| **Phase 5** | Quiz Tab (4-Option MCQ) | 2 (`T21`–`T22`) | 0 / 2 | `[ ] TODO` |
-| **Phase 6** | Library Tab + Word Detail + Quick Add Modal | 3 (`T23`–`T25`) | 0 / 3 | `[ ] TODO` |
-| **Phase 7** | Settings, Smart JSON Importer & 4-Table Backup/Restore | 3 (`T26`–`T28`) | 0 / 3 | `[ ] TODO` |
-| **Phase 8** | Final Verification & Stealth Audit | 2 (`T29`–`T30`) | 0 / 2 | `[ ] TODO` |
-| **Total** | **LexiFlow V1 Complete** | **30** | **0 / 30** | **0%** |
+| **Phase 0** | Scaffold, Expo SDK 58 Config, `eas.json` & `Makefile` | 4 (`T01`–`T04`) | 4 / 4 | `[x] DONE` |
+| **Phase 1** | SQLite WAL DB, DDL, Domain Logic, Repos & Unit Tests | 9 (`T05`–`T13`) | 9 / 9 | `[x] DONE` |
+| **Phase 2** | Theme, Stealth UI Primitives & Bangla Typography | 3 (`T14`–`T16`) | 3 / 3 | `[x] DONE` |
+| **Phase 3** | Study Tab + SM-2 + Mountain Auto-Assignment | 2 (`T17`–`T18`) | 2 / 2 | `[x] DONE` |
+| **Phase 4** | Mountain Tab + Smart Rotation + SM-2 Sync | 2 (`T19`–`T20`) | 2 / 2 | `[x] DONE` |
+| **Phase 5** | Quiz Tab (4-Option MCQ) | 2 (`T21`–`T22`) | 2 / 2 | `[x] DONE` |
+| **Phase 6** | Library Tab + Word Detail + Quick Add Modal | 3 (`T23`–`T25`) | 3 / 3 | `[x] DONE` |
+| **Phase 7** | Settings, Smart JSON Importer & 4-Table Backup/Restore | 3 (`T26`–`T28`) | 3 / 3 | `[x] DONE` |
+| **Phase 8** | Final Verification & Stealth Audit | 2 (`T29`–`T30`) | 2 / 2 | `[x] DONE` |
+| **Phase 9** | Pre-Bundled Core Lexicon Auto-Seeding (Zero-Setup First Launch) | 3 (`T31`–`T33`) | 3 / 3 | `[x] DONE` |
+| **Total** | **LexiFlow V1 Complete** | **33** | **33 / 33** | **100%** |
 
 ---
 
 ## Phase 0: Scaffold, Expo SDK 58 Config, `eas.json` & `Makefile`
 
 ### T01 — Initialize Expo SDK 58 + Expo Router + TypeScript Project
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `.nvmrc`, `.gitignore`, `package.json`, `tsconfig.json`, `babel.config.js` (if required by SDK 58)
 - **Acceptance Criteria:**
   - `.nvmrc` pins `22` (Node ≥ 22.13); all commands run under Node 22.
@@ -43,7 +44,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx expo-doctor@latest && npx tsc --noEmit`
 
 ### T02 — Configure Stealth `app.json`, Assets & `eas.json`
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app.json`, `eas.json`, `assets/images/icon.png`, `assets/images/adaptive-icon.png`, `assets/images/splash-icon.png`
 - **Acceptance Criteria:**
   - `app.json` sets `"name": "LexiFlow"`, `"slug": "lexiflow"`, `"scheme": "lexiflow"`, `"userInterfaceStyle": "automatic"`, `"android": { "package": "com.lexiflow.app" }`, and `expo-router` plugin.
@@ -52,7 +53,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `node -e "const a=require('./app.json'), e=require('./eas.json'); console.assert(a.expo.name==='LexiFlow' && e.build.preview.android.buildType==='apk');"`
 
 ### T03 — Configure Jest + `ts-jest` & Root `Makefile`
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `jest.config.js`, `Makefile`, `package.json` (`"test": "jest"` script)
 - **Acceptance Criteria:**
   - `jest` + `ts-jest` + `@types/jest` installed and configured for pure TypeScript unit/SQL tests under `tests/`.
@@ -60,7 +61,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `make -n dev && make -n test && make -n release && npx jest --passWithNoTests`
 
 ### T04 — Define Core TypeScript Domain & Database Types
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/types/vocab.ts`
 - **Acceptance Criteria:**
   - Defines `VocabInput` (11-field JSON contract), `VocabRow` (DB row), `VocabEntry` (hydrated UI model with parsed arrays), `VocabStatus` (`'new' | 'learning' | 'mastered'`), `Sm2Rating` (`'again' | 'hard' | 'good' | 'easy'`), `ReviewMode` (`'sm2' | 'mountain' | 'quiz'`), `ReviewLogRow`, `MountainSessionRow`, `SettingsMap`, `ThemeMode`, `OneWordFrontMode`, `ImportDryRunResult`, and `BackupPayload`.
@@ -71,7 +72,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 1: SQLite WAL DB, DDL, Domain Logic, Repositories & Unit Tests
 
 ### T05 — SQLite WAL Schema DDL, `DbAdapter`, `DatabaseProvider` & Test Helper
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/db/schema.ts`, `src/db/adapter.ts`, `src/db/context.tsx`, `tests/helpers/sqliteTestAdapter.ts`
 - **Acceptance Criteria:**
   - `schema.ts` defines all 4 tables (`vocab`, `review_logs` with `ON DELETE CASCADE`, `mountain_sessions` with `UNIQUE(session_date, mountain_group)`, `settings`), all 6 required indexes, `CURRENT_SCHEMA_VERSION = 1`, and the 6 default `settings` rows.
@@ -81,7 +82,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T06 — Normalization, `serial_num` Utilities & Exact Comma-Token SQL Matcher
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/domain/normalize.ts`, `tests/normalize.test.ts`
 - **Acceptance Criteria:**
   - Implements `normalizeWord`, `parseSerialNum`, `formatSerial` (≥ 4-digit zero-pad), `extractLetter` (first alphabetic char uppercase), `parseTokens`, `canonicalizeTokens` (case-insensitive dedup joined with `", "` or `null`), `unionTokens`, `unionStringArray`, and `buildTokenMatchSql(column)`.
@@ -89,7 +90,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx jest tests/normalize.test.ts && npx tsc --noEmit`
 
 ### T07 — Pure SM-2 Spaced Repetition Engine + Unit Tests
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/domain/sm2.ts`, `tests/sm2.test.ts`
 - **Acceptance Criteria:**
   - Implements exact SM-2 formulas for `again`, `hard`, `good`, `easy`:
@@ -101,7 +102,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx jest tests/sm2.test.ts && npx tsc --noEmit`
 
 ### T08 — Pure Mountain Group Rollover & Smart Rotation Engine + Unit Tests
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/domain/mountain.ts`, `tests/mountain.test.ts`
 - **Acceptance Criteria:**
   - Implements `computeNextMountainGroup(latestGroup, latestGroupCount, groupSize)`, `getLocalDateString(date)`, `getLocalDayBoundsIso(date)`, and `selectSmartRotationGroups(allGroupNumbers, localDateStr)`.
@@ -110,7 +111,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx jest tests/mountain.test.ts && npx tsc --noEmit`
 
 ### T09 — `settingsRepo` & `vocabRepo` + SQL Integration Tests
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/db/repositories/settingsRepo.ts`, `src/db/repositories/vocabRepo.ts`, `tests/vocabRepo.test.ts`
 - **Acceptance Criteria:**
   - `settingsRepo`: `getSettings`, `updateSetting` with typed parsing & defaults.
@@ -123,7 +124,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx jest tests/vocabRepo.test.ts && npx tsc --noEmit`
 
 ### T10 — `mountainRepo` + SQL Integration Tests
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/db/repositories/mountainRepo.ts`, `tests/mountainRepo.test.ts`
 - **Acceptance Criteria:**
   - `getMountainOverview(localDateStr)`: all learned groups (`mountain_group IS NOT NULL`) with word counts and today's revision completion status (`revisedTodayCount / totalGroups`).
@@ -133,7 +134,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx jest tests/mountainRepo.test.ts && npx tsc --noEmit`
 
 ### T11 — Pure Quiz MCQ Generator & `quizRepo` + Unit Tests
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/domain/quiz.ts`, `src/db/repositories/quizRepo.ts`, `tests/quiz.test.ts`
 - **Acceptance Criteria:**
   - Supports `meaning`, `synonym`, `antonym`, and `mixed` modes.
@@ -144,7 +145,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx jest tests/quiz.test.ts && npx tsc --noEmit`
 
 ### T12 — Smart JSON Importer (Dry-Run & Non-Destructive Merge) + 1,249-Row Dataset Test
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/domain/importer.ts`, `src/db/repositories/dataRepo.ts` (import section), `tests/importer.test.ts`
 - **Acceptance Criteria:**
   - Dry-run deduplicates within the incoming JSON batch first and categorizes rows into **New**, **Merged**, **Skipped**, and **Invalid**.
@@ -153,7 +154,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx jest tests/importer.test.ts && npx tsc --noEmit`
 
 ### T13 — 4-Table Backup/Restore Validator & Transactional Round-Trip + Tests
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/domain/backup.ts`, `src/db/repositories/dataRepo.ts` (backup/restore section), `tests/backup.test.ts`
 - **Acceptance Criteria:**
   - `exportAllTables` serializes `vocab`, `review_logs`, `mountain_sessions`, `settings` with `{ app: "LexiFlow", schema_version: 1, exported_at, tables }`.
@@ -167,7 +168,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 2: Theme, Stealth UI Primitives & Bangla Typography
 
 ### T14 — Centralized Light/Dark/System Design Tokens & `ThemeProvider`
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/theme/tokens.ts`, `src/theme/ThemeProvider.tsx`
 - **Acceptance Criteria:**
   - Minimalist Notion/Linear-style Light & Dark palettes (neutral backgrounds, crisp hairline borders, subtle muted surfaces, accessible semantic accents for Again/Hard/Good/Easy & Knew/Forgot).
@@ -176,7 +177,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T15 — Reusable Stealth UI Primitives & `<BanglaText>`
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/components/BanglaText.tsx`, `src/components/Card.tsx`, `src/components/Chip.tsx`, `src/components/Button.tsx`, `src/components/EmptyState.tsx`, `src/components/TagInput.tsx`
 - **Acceptance Criteria:**
   - `<BanglaText>` enforces `lineHeight: Math.ceil(fontSize * 1.65)` (≥ 1.6x) and `includeFontPadding: true` with no fixed-height clipping.
@@ -186,7 +187,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T16 — Root Layout & 5-Tab Expo Router Navigation Shell
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/_layout.tsx`, `app/(tabs)/_layout.tsx`, placeholder screens for `index.tsx`, `mountain.tsx`, `quiz.tsx`, `library.tsx`, `settings.tsx`
 - **Acceptance Criteria:**
   - Root `app/_layout.tsx` composes `SafeAreaProvider` → `DatabaseProvider` → `ThemeProvider` → `Stack` (including `mountain/[group]` and `word/[id]` routes).
@@ -199,7 +200,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 3: Study Tab + SM-2 + Mountain Auto-Assignment
 
 ### T17 — Study Tab Flashcard UI & `One-Word` Front Toggle
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/index.tsx`, `src/components/Flashcard.tsx`
 - **Acceptance Criteria:**
   - Loads Study queue via `vocabRepo.getStudyQueue`.
@@ -208,7 +209,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T18 — SM-2 Rating Bar, Same-Session `Again` Re-Queue & Completion State
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/index.tsx`
 - **Acceptance Criteria:**
   - Displays 4 rating buttons (`Again`, `Hard`, `Good`, `Easy`) with interval preview hints and `expo-haptics` feedback.
@@ -222,7 +223,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 4: Mountain Tab + Smart Rotation + SM-2 Sync
 
 ### T19 — Mountain Overview Tab & Smart Rotation Toggle
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/mountain.tsx`
 - **Acceptance Criteria:**
   - Displays header progress badge (`X / Y groups revised today`).
@@ -232,7 +233,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T20 — Mountain Group Active Recall Screen & SM-2 Sync
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/mountain/[group].tsx`
 - **Acceptance Criteria:**
   - Vertical list of words in the selected group with meanings hidden by default; tapping a row expands `meaning_en`, `meaning_bn` (`<BanglaText>`), and `synonyms` chips.
@@ -245,7 +246,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 5: Quiz Tab (4-Option MCQ)
 
 ### T21 — Quiz Setup & Tokenized Filter UI
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/quiz.tsx`
 - **Acceptance Criteria:**
   - Setup controls for Question Type (`Meaning`, `Synonym`, `Antonym`, `Mixed`), Category filter, tokenized `source` filter, tokenized `year` filter, **Learned Words Only** toggle, and Batch Length (`10` / `20` / `30`).
@@ -253,7 +254,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T22 — Active 4-Option MCQ Runner & Score Summary
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/quiz.tsx`, `src/components/QuizSessionView.tsx`
 - **Acceptance Criteria:**
   - Renders 4 shuffled options generated by `generateQuizSession` with immediate correct/incorrect visual highlight and haptic feedback.
@@ -266,7 +267,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 6: Library Tab + Word Detail + Quick Add Modal
 
 ### T23 — Virtualized Library Tab with Debounced Search & Filter Chips
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/library.tsx`
 - **Acceptance Criteria:**
   - Header includes `+` button opening Quick Add Modal and total filtered count.
@@ -276,7 +277,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T24 — Word Detail & Inline Edit Screen
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/word/[id].tsx`
 - **Acceptance Criteria:**
   - Displays all entry fields (`word`, `serial`, `letter`, `category`, `meaning_en`, `<BanglaText>` `meaning_bn`, `synonyms`/`antonyms`/`examples` hidden when empty, `source`/`year` pills, plus read-only SM-2 & Mountain progress metadata).
@@ -285,7 +286,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T25 — Quick Add Modal (`+` Button) with Duplicate Detection
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/components/WordFormModal.tsx` (wired into `app/(tabs)/library.tsx`)
 - **Acceptance Criteria:**
   - Defaults: `category = "Editorial"`, `source = "Daily Star"`.
@@ -299,14 +300,14 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 7: Settings, Smart JSON Importer & 4-Table Backup/Restore
 
 ### T26 — Settings Preferences Controls
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/settings.tsx`
 - **Acceptance Criteria:**
   - Persists and immediately applies `daily_new_limit` (numeric stepper/input), `mountain_group_size` (numeric stepper/input), `mountain_sync_sm2` (switch), `one_word_front_mode` (`"meaning"` / `"word"` segmented toggle), and `theme` (`light` / `dark` / `system`).
 - **Verification:** `npx tsc --noEmit`
 
 ### T27 — Smart JSON Importer UI (Dry-Run Preview + Transactional Merge)
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/settings.tsx`, `src/components/ImportPreviewModal.tsx`
 - **Acceptance Criteria:**
   - Uses `expo-document-picker` with `copyToCacheDirectory: true` and `type: ['application/json', 'text/plain', '*/*']`.
@@ -316,7 +317,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit && npm test`
 
 ### T28 — 1-Click Full Backup Export & Atomic 4-Table Restore UI
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/settings.tsx`
 - **Acceptance Criteria:**
   - **Export:** Calls `dataRepo.exportAllTables()`, writes `lexiflow-backup-YYYYMMDD-HHMMSS.json` using `new File(Paths.cache, filename)`, and opens Android share sheet via `Sharing.shareAsync(file.uri, { mimeType: 'application/json' })`.
@@ -328,7 +329,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 8: Final Verification & Stealth Audit
 
 ### T29 — Stealth Branding Audit, Typecheck & Full Automated Test Suite
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** Any fixes required by audit
 - **Acceptance Criteria:**
   - Automated grep across `app/`, `src/`, `app.json`, `package.json` confirms **zero** exam/BCS/test/study-prep strings in UI copy, placeholders, tab labels, or metadata.
@@ -337,7 +338,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `make test && npx expo-doctor@latest && ! grep -rnEi '\b(bcs|exam|pyq|barrons|uttoron)\b' app/ src/ app.json`
 
 ### T30 — Expo Go & EAS Preview APK Readiness Check
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `docs/task-tracker.md` (final status update)
 - **Acceptance Criteria:**
   - Verify `make dev` boots Metro bundler cleanly without runtime or bundle errors.
@@ -347,8 +348,65 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 
 ---
 
+## Phase 9: Pre-Bundled Core Lexicon Auto-Seeding (Zero-Setup First Launch)
+
+### T31 — Bundle Stealth Core Lexicon Asset & `core_seed_version` Schema Setting
+- **Status:** `[x] DONE`
+- **Files:** `assets/data/core_lexicon.json`, `src/db/schema.ts`, `src/types/vocab.ts`, `src/db/repositories/settingsRepo.ts`
+- **Acceptance Criteria:**
+  - Copy `dataset/bcs_core_vocab_complete.json` to stealth path `assets/data/core_lexicon.json` (1,249 rows, zero `bcs`/exam references in file path or imports).
+  - Add `CURRENT_CORE_SEED_VERSION = 1` and `['core_seed_version', '0']` to `DEFAULT_SETTINGS_ENTRIES` in `src/db/schema.ts`.
+  - Add `core_seed_version: number` to `SettingsMap` in `src/types/vocab.ts` and parse/persist it in `src/db/repositories/settingsRepo.ts`.
+- **Verification:** `npx tsc --noEmit`
+
+### T32 — Implement Atomic First-Launch Auto-Seeder in `initDatabase` & Restore Guard
+- **Status:** `[x] DONE`
+- **Files:** `src/db/seeder.ts`, `src/db/adapter.ts`, `src/db/repositories/dataRepo.ts`
+- **Acceptance Criteria:**
+  - `src/db/seeder.ts` exports `seedCoreLexiconIfNeeded(db, seedItems?)`: checks `settings.core_seed_version < CURRENT_CORE_SEED_VERSION`; when needed, runs non-destructive `analyzeImportBatch` + transactional insert/merge of `assets/data/core_lexicon.json` and updates `core_seed_version = '1'` atomically inside a single write transaction.
+  - `initDatabase(db)` invokes `seedCoreLexiconIfNeeded` via `createExpoDbAdapter(db)` so the 1,249-word lexicon is pre-populated before screens mount on first launch, and skips in O(1) on subsequent launches.
+  - `restoreAllTables` preserves `core_seed_version` from the backup and defaults it to `CURRENT_CORE_SEED_VERSION` when restoring older backups that omit the key, preventing unwanted re-seeding after restore.
+- **Verification:** `npx tsc --noEmit`
+
+### T33 — Unit/SQL Tests for Auto-Seeding, Idempotency, Backup Compatibility & Stealth Audit
+- **Status:** `[x] DONE`
+- **Files:** `tests/seeder.test.ts`
+- **Acceptance Criteria:**
+  - Verifies fresh DB auto-seeds all 1,249 entries in `serial_num` order (`1..1249`) and sets `core_seed_version = 1`.
+  - Verifies second call skips in O(1) and does NOT resurrect a word deleted by the user.
+  - Verifies upgrading an existing DB with pre-reviewed words merges non-destructively without touching SM-2 or Mountain state.
+  - Verifies re-importing `dataset/bcs_core_vocab_complete.json` after auto-seed reports `0 New / 0 Merged / 1249 Skipped`.
+  - Full `make test`, `npx expo-doctor@latest`, stealth grep audit, and Android Metro bundle export pass cleanly.
+- **Verification:** `make test && npx expo-doctor@latest && ! grep -rnEi '\b(bcs|exam|pyq|barrons|uttoron)\b' app/ src/ app.json package.json`
+
+---
+
 ## Session Handoff Log
 
 | Date (Local) | Completed Tasks | Notes / Next Task |
 | :--- | :--- | :--- |
 | 2027-01-01 | Planning (`docs/architecture-notes.md`, `docs/task-tracker.md`) | Ready to begin autonomous execution at **T01** (`Phase 0`). |
+| 2027-01-01 | **T01** | Expo SDK 58.1.5 + strict TS + core native packages installed; `expo-doctor` 20/20 passed. Next: **T02**. |
+| 2027-01-01 | **T02** | Stealth `app.json`, `eas.json`, and minimalist PNG icons generated and verified. Next: **T03**. |
+| 2027-01-01 | **T03** | Jest + `ts-jest` and root `Makefile` (`dev`, `test`, `release`) configured and verified. Next: **T04**. |
+| 2027-01-01 | **T04** | Core domain & DB types defined in `src/types/vocab.ts`; Phase 0 complete (`expo-doctor` 20/20, `tsc` clean). Next: **T05**. |
+| 2027-01-01 | **T05** | SQLite WAL schema (4 tables, 6 indexes), `DbAdapter` write queue, `DatabaseProvider`, and `node:sqlite` test adapter complete. Next: **T06**. |
+| 2027-01-01 | **T06** | Normalization, `serial_num` utils & `instr()` token SQL matcher implemented and verified (5/5 tests). Next: **T07**. |
+| 2027-01-01 | **T07** | Pure SM-2 engine implemented and verified (7/7 tests). Next: **T08**. |
+| 2027-01-01 | **T08** | Pure Mountain rollover & Smart Rotation engine implemented and verified (5/5 tests). Next: **T09**. |
+| 2027-01-01 | **T09** | `settingsRepo` & `vocabRepo` implemented and verified with real SQLite integration tests (4/4). Next: **T10**. |
+| 2027-01-01 | **T10** | `mountainRepo` implemented and verified with SQLite integration tests (2/2). Next: **T11**. |
+| 2027-01-01 | **T11** | Quiz MCQ generator & `quizRepo` implemented and verified (empty-antonym skip & zero distractor overlap). Next: **T12**. |
+| 2027-01-01 | **T12** | Smart JSON Importer verified on real 1,249-row dataset with idempotent re-import & non-destructive merge. Next: **T13**. |
+| 2027-01-01 | **T13** | 4-table backup/restore validator & transactional round-trip verified; Phase 1 complete (8 suites, 27/27 tests, `make test` clean). Next: **T14**. |
+| 2027-01-01 | **T14** | Light/Dark/System design tokens and persisted `ThemeProvider` implemented. Next: **T15**. |
+| 2027-01-01 | **T15** | Stealth UI primitives (`BanglaText`, `Card`, `Chip`, `Button`, `EmptyState`, `TagInput`) implemented. Next: **T16**. |
+| 2027-01-01 | **T16** | Root layout & 5-tab Expo Router shell wired; Phase 2 complete (`make test` clean). Next: **T17**. |
+| 2027-01-01 | **T17–T18** | Study tab Flashcard (`One-Word` front toggle, `<BanglaText>`, empty-array hiding), SM-2 rating bar, same-session `Again` re-queue, and completion state complete; Phase 3 verified (`make test`). Next: **T19**. |
+| 2027-01-01 | **T19–T20** | Mountain overview (All Groups / Smart Rotation) and active-recall group drill (`Knew it`/`Forgot`, SM-2 sync, Re-drill Forgot, Finish Session) complete; Phase 4 verified (`make test`). Next: **T21**. |
+| 2027-01-01 | **T21–T22** | Quiz setup (type, batch, learned-only, tokenized filters) and 4-option MCQ runner + score summary complete; Phase 5 verified (`make test`). Next: **T23**. |
+| 2027-01-01 | **T23–T25** | Virtualized Library tab, Word Detail & Inline Edit screen, and Quick Add Modal with duplicate Jump/Merge detection complete; Phase 6 verified (`make test`). Next: **T26**. |
+| 2027-01-01 | **T26–T28** | Settings preferences, Smart JSON Importer (`File`/`Paths` + `ImportPreviewModal`), and 1-click 4-table Backup/Restore complete; Phase 7 verified (`make test`). Next: **T29**. |
+| 2027-01-01 | **T29–T30** | Stealth audit passed, `expo-doctor` 20/20, `make test` 8/8 suites (27/27 tests), Android Hermes bundle export clean, `make release` ready. **All 30/30 tasks complete.** |
+| 2027-01-01 | **Phase 9 Planning** | Added Pre-Bundled Core Lexicon Auto-Seeding (`T31`–`T33`) to requirements, architecture notes, and task tracker. Ready to implement on confirmation. |
+| 2027-01-01 | **T31–T33** | Bundled `assets/data/core_lexicon.json`, wired atomic `seedCoreLexiconIfNeeded` into `initDatabase`, guarded `restoreAllTables`, and verified `tests/seeder.test.ts` (9/9 suites, 30/30 tests, `expo-doctor` 20/20, stealth audit & Android bundle export clean). **All 33/33 tasks complete.** |
