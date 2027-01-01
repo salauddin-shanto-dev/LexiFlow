@@ -23,10 +23,10 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | **Phase 3** | Study Tab + SM-2 + Mountain Auto-Assignment | 2 (`T17`–`T18`) | 2 / 2 | `[x] DONE` |
 | **Phase 4** | Mountain Tab + Smart Rotation + SM-2 Sync | 2 (`T19`–`T20`) | 2 / 2 | `[x] DONE` |
 | **Phase 5** | Quiz Tab (4-Option MCQ) | 2 (`T21`–`T22`) | 2 / 2 | `[x] DONE` |
-| **Phase 6** | Library Tab + Word Detail + Quick Add Modal | 3 (`T23`–`T25`) | 0 / 3 | `[ ] TODO` |
+| **Phase 6** | Library Tab + Word Detail + Quick Add Modal | 3 (`T23`–`T25`) | 3 / 3 | `[x] DONE` |
 | **Phase 7** | Settings, Smart JSON Importer & 4-Table Backup/Restore | 3 (`T26`–`T28`) | 0 / 3 | `[ ] TODO` |
 | **Phase 8** | Final Verification & Stealth Audit | 2 (`T29`–`T30`) | 0 / 2 | `[ ] TODO` |
-| **Total** | **LexiFlow V1 Complete** | **30** | **22 / 30** | **73%** |
+| **Total** | **LexiFlow V1 Complete** | **30** | **25 / 30** | **83%** |
 
 ---
 
@@ -266,7 +266,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 6: Library Tab + Word Detail + Quick Add Modal
 
 ### T23 — Virtualized Library Tab with Debounced Search & Filter Chips
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/(tabs)/library.tsx`
 - **Acceptance Criteria:**
   - Header includes `+` button opening Quick Add Modal and total filtered count.
@@ -276,7 +276,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T24 — Word Detail & Inline Edit Screen
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `app/word/[id].tsx`
 - **Acceptance Criteria:**
   - Displays all entry fields (`word`, `serial`, `letter`, `category`, `meaning_en`, `<BanglaText>` `meaning_bn`, `synonyms`/`antonyms`/`examples` hidden when empty, `source`/`year` pills, plus read-only SM-2 & Mountain progress metadata).
@@ -285,7 +285,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `npx tsc --noEmit`
 
 ### T25 — Quick Add Modal (`+` Button) with Duplicate Detection
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `src/components/WordFormModal.tsx` (wired into `app/(tabs)/library.tsx`)
 - **Acceptance Criteria:**
   - Defaults: `category = "Editorial"`, `source = "Daily Star"`.
@@ -371,3 +371,4 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | 2027-01-01 | **T17–T18** | Study tab Flashcard (`One-Word` front toggle, `<BanglaText>`, empty-array hiding), SM-2 rating bar, same-session `Again` re-queue, and completion state complete; Phase 3 verified (`make test`). Next: **T19**. |
 | 2027-01-01 | **T19–T20** | Mountain overview (All Groups / Smart Rotation) and active-recall group drill (`Knew it`/`Forgot`, SM-2 sync, Re-drill Forgot, Finish Session) complete; Phase 4 verified (`make test`). Next: **T21**. |
 | 2027-01-01 | **T21–T22** | Quiz setup (type, batch, learned-only, tokenized filters) and 4-option MCQ runner + score summary complete; Phase 5 verified (`make test`). Next: **T23**. |
+| 2027-01-01 | **T23–T25** | Virtualized Library tab, Word Detail & Inline Edit screen, and Quick Add Modal with duplicate Jump/Merge detection complete; Phase 6 verified (`make test`). Next: **T26**. |
