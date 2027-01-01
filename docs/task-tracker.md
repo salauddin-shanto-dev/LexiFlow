@@ -25,8 +25,8 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | **Phase 5** | Quiz Tab (4-Option MCQ) | 2 (`T21`–`T22`) | 2 / 2 | `[x] DONE` |
 | **Phase 6** | Library Tab + Word Detail + Quick Add Modal | 3 (`T23`–`T25`) | 3 / 3 | `[x] DONE` |
 | **Phase 7** | Settings, Smart JSON Importer & 4-Table Backup/Restore | 3 (`T26`–`T28`) | 3 / 3 | `[x] DONE` |
-| **Phase 8** | Final Verification & Stealth Audit | 2 (`T29`–`T30`) | 0 / 2 | `[ ] TODO` |
-| **Total** | **LexiFlow V1 Complete** | **30** | **28 / 30** | **93%** |
+| **Phase 8** | Final Verification & Stealth Audit | 2 (`T29`–`T30`) | 2 / 2 | `[x] DONE` |
+| **Total** | **LexiFlow V1 Complete** | **30** | **30 / 30** | **100%** |
 
 ---
 
@@ -328,7 +328,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 ## Phase 8: Final Verification & Stealth Audit
 
 ### T29 — Stealth Branding Audit, Typecheck & Full Automated Test Suite
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** Any fixes required by audit
 - **Acceptance Criteria:**
   - Automated grep across `app/`, `src/`, `app.json`, `package.json` confirms **zero** exam/BCS/test/study-prep strings in UI copy, placeholders, tab labels, or metadata.
@@ -337,7 +337,7 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 - **Verification:** `make test && npx expo-doctor@latest && ! grep -rnEi '\b(bcs|exam|pyq|barrons|uttoron)\b' app/ src/ app.json`
 
 ### T30 — Expo Go & EAS Preview APK Readiness Check
-- **Status:** `[ ] TODO`
+- **Status:** `[x] DONE`
 - **Files:** `docs/task-tracker.md` (final status update)
 - **Acceptance Criteria:**
   - Verify `make dev` boots Metro bundler cleanly without runtime or bundle errors.
@@ -373,3 +373,4 @@ When instructed to *"start develop following the task-tracker"* (or resume devel
 | 2027-01-01 | **T21–T22** | Quiz setup (type, batch, learned-only, tokenized filters) and 4-option MCQ runner + score summary complete; Phase 5 verified (`make test`). Next: **T23**. |
 | 2027-01-01 | **T23–T25** | Virtualized Library tab, Word Detail & Inline Edit screen, and Quick Add Modal with duplicate Jump/Merge detection complete; Phase 6 verified (`make test`). Next: **T26**. |
 | 2027-01-01 | **T26–T28** | Settings preferences, Smart JSON Importer (`File`/`Paths` + `ImportPreviewModal`), and 1-click 4-table Backup/Restore complete; Phase 7 verified (`make test`). Next: **T29**. |
+| 2027-01-01 | **T29–T30** | Stealth audit passed, `expo-doctor` 20/20, `make test` 8/8 suites (27/27 tests), Android Hermes bundle export clean, `make release` ready. **All 30/30 tasks complete.** |
