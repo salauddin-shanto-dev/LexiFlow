@@ -3,15 +3,22 @@ SHELL := /usr/bin/env bash
 
 RELEASES_DIR := releases
 
+define ENSURE_NODE
+if ! command -v npx >/dev/null 2>&1; then \
+	export NVM_DIR="$${NVM_DIR:-$$HOME/.nvm}"; \
+	[ -s "$$NVM_DIR/nvm.sh" ] && . "$$NVM_DIR/nvm.sh" && nvm use >/dev/null; \
+fi
+endef
+
 dev:
-	npx expo start
+	@$(ENSURE_NODE); npx expo start
 
 test:
-	npx tsc --noEmit
-	npm test
+	@$(ENSURE_NODE); npx tsc --noEmit && npm test
 
 release:
 	@set -euo pipefail; \
+	$(ENSURE_NODE); \
 	command -v jq >/dev/null 2>&1 || { echo "Error: jq is required"; exit 1; }; \
 	command -v curl >/dev/null 2>&1 || { echo "Error: curl is required"; exit 1; }; \
 	EAS_CMD="eas"; \
