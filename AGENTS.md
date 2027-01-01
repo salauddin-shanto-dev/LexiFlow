@@ -18,7 +18,8 @@ When asked to develop or resume from `docs/task-tracker.md`:
 3. Implement strictly the scoped files and acceptance criteria for that task.
 4. Run the task's exact verification command(s) and confirm zero errors (load Node 22 via `nvm` if `node` is not on default `PATH`).
 5. Mark the task `[x] DONE`, update the **Progress Summary** table, append a 1-line entry to the **Session Handoff Log**, and immediately proceed to the next `[ ] TODO` task without waiting for confirmation.
-6. Pause only for manual device checks (Expo Go / `eas login`) or unresolvable external blockers.
+6. **Phase-End Git Commit:** When the final task of a Phase (`Phase 0`–`Phase 8`) is completed, run full verification (`make test`, or the phase's verification commands for Phase 0 before Jest is wired) to confirm zero errors and all tests pass, then stage all phase changes (including `docs/task-tracker.md`) and commit with a clear message (e.g., `feat(phase-1): implement SQLite WAL schema, domain engines, repos, and tests`). Never push to a remote unless explicitly asked.
+7. Pause only for manual device checks (Expo Go / `eas login`) or unresolvable external blockers.
 
 ## 3. Non-Negotiable LexiFlow Guardrails
 
